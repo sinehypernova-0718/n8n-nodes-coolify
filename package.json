@@ -6,8 +6,6 @@
 	"license": "MIT",
 	"homepage": "https://github.com/sinehypernova-0718/n8n-nodes-coolify#readme",
 	"keywords": [
-		"n8n",
-		"n8n-community-node",
 		"n8n-community-node-package",
 		"n8n-nodes",
 		"n8n-nodes-coolify",
@@ -29,7 +27,7 @@
 		"api-integration"
 	],
 	"author": {
-		"name": "sinehypernova-0718",
+		"name": "Srinjoy",
 		"email": "srinjoy875@gmail.com"
 	},
 	"repository": {
@@ -47,8 +45,8 @@
 		"lint:fix": "n8n-node lint --fix",
 		"release": "n8n-node release",
 		"release:local": "release-it",
-		"typecheck": "tsc --noEmit",
-		"prepublishOnly": "n8n-node prerelease"
+		"prepublishOnly": "n8n-node prerelease",
+		"changelog": "npx auto-changelog -p"
 	},
 	"files": [
 		"dist"
@@ -73,5 +71,12 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"auto-changelog": {
+		"output": "CHANGELOG.md",
+		"template": "keepachangelog",
+		"commitLimit": false,
+		"hideCredit": true,
+		"backfillLimit": false
 	}
 }
