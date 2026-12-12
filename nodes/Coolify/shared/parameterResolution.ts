@@ -105,6 +105,7 @@ export function withOperationCollectionFallback(
 							'auditEvent',
 							'deployment',
 							'destination',
+							'digitalOcean',
 						].includes(resource)
 					) {
 						return getNodeParameter(name, itemIndex, defaultValue);
