@@ -6,6 +6,9 @@ import { operationOptionsParameterName } from '../shared/parameterResolution';
 
 type LocatorOption = { name: string; value: string };
 
+/** Keep service database discovery from issuing an unbounded number of requests. */
+const SERVICE_DATABASE_LOOKUP_CONCURRENCY = 5;
+
 function object(value: unknown): value is IDataObject {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -136,31 +139,34 @@ export async function searchDeployableResources(
 	const needle = (filter ?? '').toLowerCase();
 
 	if (needle !== '') {
-		const settled = await Promise.allSettled(
-			services.map(async (service) => {
-				const entries = await records(
-					this,
-					`services/${encodeURIComponent(service.value)}/databases`,
-					'',
-				);
-				return entries.map((entry) => ({
-					name: `Service Database: ${service.name} / ${entry.name}`,
-					value: entry.value,
-				}));
-			}),
-		);
-
 		// One unreachable service must not hide the databases of the others, so
 		// a failed lookup only drops its own options. The list is then partial,
 		// which the log records instead of returning it as a complete result.
 		const failedServices: string[] = [];
-		settled.forEach((result, index) => {
-			if (result.status === 'fulfilled') {
-				prefixed.push(...result.value);
-			} else {
-				failedServices.push(services[index].name);
-			}
-		});
+		for (let start = 0; start < services.length; start += SERVICE_DATABASE_LOOKUP_CONCURRENCY) {
+			const batch = services.slice(start, start + SERVICE_DATABASE_LOOKUP_CONCURRENCY);
+			const settled = await Promise.allSettled(
+				batch.map(async (service) => {
+					const entries = await records(
+						this,
+						`services/${encodeURIComponent(service.value)}/databases`,
+						'',
+					);
+					return entries.map((entry) => ({
+						name: `Service Database: ${service.name} / ${entry.name}`,
+						value: entry.value,
+					}));
+				}),
+			);
+
+			settled.forEach((result, index) => {
+				if (result.status === 'fulfilled') {
+					prefixed.push(...result.value);
+				} else {
+					failedServices.push(batch[index].name);
+				}
+			});
+		}
 
 		if (failedServices.length > 0) {
 			const message = `Could not read the databases of ${failedServices.length} of ${services.length} services (${failedServices.join(', ')}). Their databases are missing from the deployment target list.`;
