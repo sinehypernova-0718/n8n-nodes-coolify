@@ -161,4 +161,9 @@ export {
 	getDigitalOceanRegionsRequest,
 	getDigitalOceanSizesRequest,
 	getDigitalOceanSshKeysRequest,
+	buildCreateDigitalOceanServerBody,
+	digitalOceanFieldProperty,
+	digitalOceanServerFieldSpecs,
+	DIGITAL_OCEAN_FIELDS,
+	type DigitalOceanFieldSpec,
 } from './digitalOcean';

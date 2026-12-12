@@ -99,6 +99,7 @@ const COLLECTION_LABELS: Record<string, string> = {
 	getRegions: 'Provider Options',
 	getSizes: 'Provider Options',
 	getSshKeys: 'Provider Options',
+	createServer: 'Server Options',
 };
 
 function isNodeProperty(value: unknown): value is INodeProperties {

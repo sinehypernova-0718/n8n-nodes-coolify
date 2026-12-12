@@ -1,15 +1,25 @@
 import type { INodeProperties } from 'n8n-workflow';
 
 import { groupOptionalParameters } from '../parameterCollections';
+import {
+	DIGITAL_OCEAN_FIELDS,
+	digitalOceanFieldProperty,
+	digitalOceanServerFieldSpecs,
+} from '../../requests/digitalOcean/digitalOceanFields';
 
-/** Description of the documented DigitalOcean operations. */
+const DIGITAL_OCEAN_TOKEN_FIELDS = [
+	DIGITAL_OCEAN_FIELDS.cloud_provider_token_uuid,
+	DIGITAL_OCEAN_FIELDS.cloud_provider_token_id,
+];
+
+/** Description of the DigitalOcean resource and its supported operations. */
 const digitalOceanProperties: INodeProperties[] = [
 	{
 		displayName: 'Operation',
 		name: 'operation',
 		type: 'options',
 		noDataExpression: true,
-		default: 'create',
+		default: 'createServer',
 		displayOptions: {
 			show: {
 				resource: ['digitalOcean'],
@@ -18,90 +28,102 @@ const digitalOceanProperties: INodeProperties[] = [
 		options: [
 			{
 				name: 'Create Server',
-				value: 'create',
+				value: 'createServer',
 				description:
-					'Create a DigitalOcean droplet and link it as a Coolify server. The official API contract declares no request body or parameters. A cloud-init script or extra SSH key IDs need a token with deploy permission.',
+					'Create a DigitalOcean Droplet and link it as a Coolify server. Select a private key registered with Coolify. A cloud-init script or additional SSH keys require a token with deploy permission.',
 				action: 'Create a digital ocean server',
 			},
 			{
 				name: 'Get Images',
 				value: 'getImages',
-				description: 'Get the available DigitalOcean images',
+				description: 'Get available DigitalOcean images for a cloud provider token',
 				action: 'Get digital ocean images',
 			},
 			{
 				name: 'Get Regions',
 				value: 'getRegions',
-				description: 'Get the available DigitalOcean regions',
+				description: 'Get available DigitalOcean regions for a cloud provider token',
 				action: 'Get digital ocean regions',
 			},
 			{
 				name: 'Get Sizes',
 				value: 'getSizes',
-				description: 'Get the available DigitalOcean sizes',
+				description: 'Get available DigitalOcean sizes for a cloud provider token',
 				action: 'Get digital ocean sizes',
 			},
 			{
 				name: 'Get SSH Keys',
 				value: 'getSshKeys',
-				description: 'Get the SSH keys available to DigitalOcean',
+				description: 'Get SSH keys available to a DigitalOcean cloud provider token',
 				action: 'Get digital ocean SSH keys',
 			},
 		],
 	},
 
 	// ----------------------------------
+	//      digitalOcean:createServer
+	// ----------------------------------
+	...digitalOceanTokenProperties(['createServer']),
+	...digitalOceanServerFieldSpecs()
+		.filter((spec) => spec.required)
+		.map((spec) => ({
+			...digitalOceanFieldProperty(spec),
+			required: true,
+			displayOptions: {
+				show: {
+					resource: ['digitalOcean'],
+					operation: ['createServer'],
+				},
+			},
+		})),
+	...digitalOceanServerFieldSpecs()
+		.filter(
+			(spec) =>
+				!spec.required &&
+				spec.apiName !== DIGITAL_OCEAN_FIELDS.cloud_provider_token_uuid.apiName &&
+				spec.apiName !== DIGITAL_OCEAN_FIELDS.cloud_provider_token_id.apiName,
+		)
+		.map((spec) => ({
+			...digitalOceanFieldProperty(spec),
+			displayOptions: {
+				show: {
+					resource: ['digitalOcean'],
+					operation: ['createServer'],
+				},
+			},
+		})),
+
+	// ----------------------------------
 	//      digitalOcean:getImages
 	// ----------------------------------
-	...digitalOceanTokenFields(['getImages']),
+	...digitalOceanTokenProperties(['getImages']),
 
 	// ----------------------------------
 	//      digitalOcean:getRegions
 	// ----------------------------------
-	...digitalOceanTokenFields(['getRegions']),
+	...digitalOceanTokenProperties(['getRegions']),
 
 	// ----------------------------------
 	//      digitalOcean:getSizes
 	// ----------------------------------
-	...digitalOceanTokenFields(['getSizes']),
+	...digitalOceanTokenProperties(['getSizes']),
 
 	// ----------------------------------
 	//      digitalOcean:getSshKeys
 	// ----------------------------------
-	...digitalOceanTokenFields(['getSshKeys']),
+	...digitalOceanTokenProperties(['getSshKeys']),
 ];
 
-function digitalOceanTokenFields(operations: string[]): INodeProperties[] {
-	return [
-		{
-			displayName: 'Cloud Provider Token UUID',
-			name: 'cloud_provider_token_uuid',
-			type: 'string',
-			typeOptions: { password: true },
-			default: '',
-			displayOptions: {
-				show: {
-					resource: ['digitalOcean'],
-					operation: operations,
-				},
+function digitalOceanTokenProperties(operations: string[]): INodeProperties[] {
+	return DIGITAL_OCEAN_TOKEN_FIELDS.map((spec) => ({
+		...digitalOceanFieldProperty(spec),
+		displayOptions: {
+			show: {
+				resource: ['digitalOcean'],
+				operation: operations,
 			},
-			description: 'UUID of the cloud provider token to use for this lookup',
 		},
-		{
-			displayName: 'Cloud Provider Token ID (Deprecated)',
-			name: 'cloud_provider_token_id',
-			type: 'string',
-			typeOptions: { password: true },
-			default: '',
-			displayOptions: {
-				show: {
-					resource: ['digitalOcean'],
-					operation: operations,
-				},
-			},
-			description: 'Legacy ID of the cloud provider token to use for this lookup',
-		},
-	];
+	}));
 }
 
 export const digitalOceanFields = groupOptionalParameters(digitalOceanProperties, 'digitalOcean');
