@@ -154,3 +154,16 @@ export {
 	type DestinationFieldSpec,
 } from './destination';
 export type { CoolifyRequest, CoolifyRequestBuilder } from './types';
+export {
+	digitalOceanRequestBuilders,
+	createDigitalOceanServerRequest,
+	getDigitalOceanImagesRequest,
+	getDigitalOceanRegionsRequest,
+	getDigitalOceanSizesRequest,
+	getDigitalOceanSshKeysRequest,
+	buildCreateDigitalOceanServerBody,
+	digitalOceanFieldProperty,
+	digitalOceanServerFieldSpecs,
+	DIGITAL_OCEAN_FIELDS,
+	type DigitalOceanFieldSpec,
+} from './digitalOcean';

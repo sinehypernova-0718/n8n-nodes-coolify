@@ -19,6 +19,7 @@ import {
 	databaseFields,
 	deploymentFields,
 	destinationFields,
+	digitalOceanFields,
 } from './descriptions';
 import {
 	applicationRequestBuilders,
@@ -28,6 +29,7 @@ import {
 	databaseRequestBuilders,
 	deploymentRequestBuilders,
 	destinationRequestBuilders,
+	digitalOceanRequestBuilders,
 	type CoolifyRequestBuilder,
 	type CoolifyRequest,
 } from './requests';
@@ -93,6 +95,7 @@ const resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuild
 	database: databaseRequestBuilders,
 	deployment: deploymentRequestBuilders,
 	destination: destinationRequestBuilders,
+	digitalOcean: digitalOceanRequestBuilders,
 };
 
 /**
@@ -107,6 +110,7 @@ const resourceLabels: Record<string, string> = {
 	database: 'Database',
 	deployment: 'Deployment',
 	destination: 'Destination',
+	digitalOcean: 'DigitalOcean',
 };
 
 /** Maximum page size documented by the Coolify audit events endpoint. */
@@ -333,6 +337,11 @@ const nodeProperties: INodeProperties[] = [
 				value: 'destination',
 				description: 'Manage the Docker network destinations of a Coolify team',
 			},
+			{
+				name: 'DigitalOcean',
+				value: 'digitalOcean',
+				description: 'Create DigitalOcean servers and retrieve provider options',
+			},
 		],
 		default: 'application',
 	},
@@ -343,6 +352,7 @@ const nodeProperties: INodeProperties[] = [
 	...databaseFields,
 	...deploymentFields,
 	...destinationFields,
+	...digitalOceanFields,
 ];
 
 export class Coolify implements INodeType {
@@ -357,7 +367,7 @@ export class Coolify implements INodeType {
 		version: [1, 2],
 		subtitle: '={{$parameter["operation"]}}',
 		description:
-			'Manage Coolify applications, audit events, cloud init scripts, cloud tokens, databases, deployments and destinations from your n8n workflows.',
+			'Manage Coolify applications, audit events, cloud init scripts, cloud tokens, databases, deployments, destinations and DigitalOcean servers from your n8n workflows.',
 		defaults: {
 			name: 'Coolify',
 		},

@@ -5,3 +5,4 @@ export { cloudTokenFields } from './CloudToken';
 export { databaseFields } from './Database';
 export { deploymentFields } from './Deployment';
 export { destinationFields } from './Destination';
+export { digitalOceanFields } from './DigitalOcean';

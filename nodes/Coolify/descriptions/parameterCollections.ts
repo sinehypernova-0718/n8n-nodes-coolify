@@ -95,6 +95,11 @@ const COLLECTION_LABELS: Record<string, string> = {
 	createSqlite: 'Database Options',
 	deploy: 'Deployment Options',
 	listApplicationDeployments: 'Pagination Options',
+	getImages: 'Provider Options',
+	getRegions: 'Provider Options',
+	getSizes: 'Provider Options',
+	getSshKeys: 'Provider Options',
+	createServer: 'Server Options',
 };
 
 function isNodeProperty(value: unknown): value is INodeProperties {
@@ -116,7 +121,8 @@ export function groupOptionalParameters(
 		| 'cloudInitScript'
 		| 'auditEvent'
 		| 'deployment'
-		| 'destination',
+		| 'destination'
+		| 'digitalOcean',
 ): INodeProperties[] {
 	const groups = new Map<string, INodeProperties[]>();
 	const retained: INodeProperties[] = [];
