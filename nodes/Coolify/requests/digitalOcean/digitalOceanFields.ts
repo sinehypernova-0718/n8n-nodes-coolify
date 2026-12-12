@@ -102,7 +102,8 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			apiName: 'enable_ipv6',
 			displayName: 'Enable IPv6',
 			type: 'boolean',
-			description: 'Whether to enable IPv6 on the DigitalOcean Droplet',
+			description:
+				'Whether to enable IPv6 on the DigitalOcean Droplet. Coolify enables IPv6 when this field is omitted.',
 			default: true,
 			apiDefault: true,
 		},
@@ -110,7 +111,8 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			apiName: 'monitoring',
 			displayName: 'Enable Monitoring',
 			type: 'boolean',
-			description: 'Whether to install the DigitalOcean monitoring agent',
+			description:
+				'Whether to install the DigitalOcean monitoring agent. Coolify enables monitoring when this field is omitted.',
 			default: true,
 			apiDefault: true,
 		},
@@ -132,7 +134,8 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			apiName: 'instant_validate',
 			displayName: 'Instant Validate',
 			type: 'boolean',
-			description: 'Whether to validate the new server immediately',
+			description:
+				'Whether to validate the new server immediately. Coolify does not validate immediately when this field is omitted.',
 			default: false,
 			apiDefault: false,
 		},
@@ -150,7 +153,7 @@ export function digitalOceanFieldProperty(spec: DigitalOceanFieldSpec): INodePro
 		displayName: spec.displayName,
 		name: spec.apiName,
 		type,
-		default: spec.default,
+		default: spec.apiDefault ?? spec.default,
 		description: spec.description,
 	};
 	if (spec.placeholder) property.placeholder = spec.placeholder;
