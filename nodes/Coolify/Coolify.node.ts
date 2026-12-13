@@ -20,6 +20,7 @@ import {
 	deploymentFields,
 	destinationFields,
 	digitalOceanFields,
+	dnsFields,
 } from './descriptions';
 import {
 	applicationRequestBuilders,
@@ -30,6 +31,7 @@ import {
 	deploymentRequestBuilders,
 	destinationRequestBuilders,
 	digitalOceanRequestBuilders,
+	dnsRequestBuilders,
 	type CoolifyRequestBuilder,
 	type CoolifyRequest,
 } from './requests';
@@ -45,6 +47,7 @@ import {
 	getEnvironments,
 	getTagNames,
 	searchDatabases,
+	searchServices,
 	searchProjects,
 	searchServers,
 	searchTags,
@@ -96,6 +99,7 @@ const resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuild
 	deployment: deploymentRequestBuilders,
 	destination: destinationRequestBuilders,
 	digitalOcean: digitalOceanRequestBuilders,
+	dns: dnsRequestBuilders,
 };
 
 /**
@@ -111,6 +115,7 @@ const resourceLabels: Record<string, string> = {
 	deployment: 'Deployment',
 	destination: 'Destination',
 	digitalOcean: 'DigitalOcean',
+	dns: 'DNS Record',
 };
 
 /** Maximum page size documented by the Coolify audit events endpoint. */
@@ -342,6 +347,11 @@ const nodeProperties: INodeProperties[] = [
 				value: 'digitalOcean',
 				description: 'Create DigitalOcean servers and retrieve provider options',
 			},
+			{
+				name: 'DNS Record',
+				value: 'dns',
+				description: 'Manage the DNS records and zones of a Coolify team',
+			},
 		],
 		default: 'application',
 	},
@@ -353,6 +363,7 @@ const nodeProperties: INodeProperties[] = [
 	...deploymentFields,
 	...destinationFields,
 	...digitalOceanFields,
+	...dnsFields,
 ];
 
 export class Coolify implements INodeType {
@@ -367,7 +378,7 @@ export class Coolify implements INodeType {
 		version: [1, 2],
 		subtitle: '={{$parameter["operation"]}}',
 		description:
-			'Manage Coolify applications, audit events, cloud init scripts, cloud tokens, databases, deployments, destinations and DigitalOcean servers from your n8n workflows.',
+			'Manage Coolify applications, audit events, cloud init scripts, cloud tokens, databases, deployments, destinations, DigitalOcean servers and DNS records from your n8n workflows.',
 		defaults: {
 			name: 'Coolify',
 		},
@@ -386,6 +397,7 @@ export class Coolify implements INodeType {
 		listSearch: {
 			searchApplications,
 			searchDatabases,
+			searchServices,
 			searchProjects,
 			searchServers,
 			searchTags,

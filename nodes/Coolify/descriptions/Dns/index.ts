@@ -1,0 +1,1 @@
+export { dnsFields } from './DnsDescription';
