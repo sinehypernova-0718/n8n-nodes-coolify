@@ -26,14 +26,14 @@ export const dnsFields: INodeProperties[] = [
 				name: 'Create Application DNS Record',
 				value: 'createApplicationDnsRecord',
 				description:
-					'Create a DNS record at Cloudflare that points a saved domain of the application to its server. An existing record with the same address is adopted. When another record uses the hostname the request is answered with HTTP 409, and the conflict of that response is consumed by the Replace Application DNS Record operation.',
+					'Create a DNS record at Cloudflare that points a saved domain of the application to its server. An existing record with the same address is adopted. When another record uses the hostname the request is answered with HTTP 409, and with Continue On Fail enabled the conflict is returned in the output of the failed item, ready to be wired into the Replace Application DNS Record operation.',
 				action: 'Create an application DNS record',
 			},
 			{
 				name: 'Create Service DNS Record',
 				value: 'createServiceDnsRecord',
 				description:
-					'Create a DNS record at Cloudflare that points a saved domain of the service to its server. An existing record with the same address is adopted. When another record uses the hostname the request is answered with HTTP 409, and the conflict of that response is consumed by the Replace Service DNS Record operation.',
+					'Create a DNS record at Cloudflare that points a saved domain of the service to its server. An existing record with the same address is adopted. When another record uses the hostname the request is answered with HTTP 409, and with Continue On Fail enabled the conflict is returned in the output of the failed item, ready to be wired into the Replace Service DNS Record operation.',
 				action: 'Create a service DNS record',
 			},
 			{
@@ -174,6 +174,7 @@ export const dnsFields: INodeProperties[] = [
 	//     dns:releaseApplicationDnsRecord
 	// ----------------------------------
 	applicationUuidField(['releaseApplicationDnsRecord']),
+	releaseNoticeField(['releaseApplicationDnsRecord']),
 	{
 		...dnsFieldProperty(DNS_FIELDS.hostname),
 		required: true,
@@ -198,6 +199,7 @@ export const dnsFields: INodeProperties[] = [
 	//       dns:releaseServiceDnsRecord
 	// ----------------------------------
 	serviceUuidField(['releaseServiceDnsRecord']),
+	releaseNoticeField(['releaseServiceDnsRecord']),
 	{
 		...dnsFieldProperty(DNS_FIELDS.hostname),
 		required: true,
@@ -324,6 +326,32 @@ export const dnsFields: INodeProperties[] = [
 		},
 	},
 ];
+
+/**
+ * The warning of a release DNS operation.
+ *
+ * Releasing with the default of the delete toggle deletes the managed
+ * record at Cloudflare when Coolify owns it, so the editor warns before
+ * the destructive default is executed.
+ *
+ * @param operations The operations the field is shown for.
+ * @returns The editor field of the operations.
+ */
+function releaseNoticeField(operations: string[]): INodeProperties {
+	return {
+		displayName:
+			'By default, releasing deletes the managed record at Cloudflare when Coolify created it. Switch Delete Record off to keep the record.',
+		name: 'notice',
+		type: 'notice',
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['dns'],
+				operation: operations,
+			},
+		},
+	};
+}
 
 /**
  * The application locator of a DNS operation.

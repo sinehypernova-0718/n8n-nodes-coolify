@@ -11,9 +11,11 @@ import { requireDnsServiceUuid } from './parameters';
  * saved domain of the service to its server, and adopts an existing
  * record with the same address. When another record already uses the
  * hostname it is answered with HTTP 409 and a conflict whose `record_id`
- * and `current` values the replace operation of this resource consumes;
- * the response is returned unchanged, so the caller can read the conflict
- * from the error of this node. HTTP 423 means another DNS change for the
+ * and `current` values the replace operation of this resource consumes.
+ * With Continue On Fail enabled the node returns the body of that
+ * response in the output of the failed item, so a following workflow
+ * item can wire `conflict.record_id` and `conflict.current` into the
+ * replace operation. HTTP 423 means another DNS change for the
  * hostname is in progress.
  *
  * @param this The execution context of the node.

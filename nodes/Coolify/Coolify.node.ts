@@ -84,6 +84,34 @@ function asNodeError(
 }
 
 /**
+ * The output of a failed item when Continue On Fail is enabled.
+ *
+ * A failed Coolify request carries the response body of the API as the
+ * context data of its `NodeApiError`, and that body is kept in the output
+ * next to the error message. Some operations answer a failure with data
+ * the workflow needs to continue: a DNS create answered with HTTP 409,
+ * for example, reports the conflicting record in its body, and only the
+ * output of this item lets a following item feed that conflict into the
+ * replace operation. The error message always wins over a body field of
+ * the same name, so the output keeps the shape `{ error: ... }`.
+ *
+ * @param error The error that was caught.
+ * @returns The output of the failed item.
+ */
+function continueOnFailOutput(error: unknown): IDataObject {
+	const message = error instanceof Error ? error.message : String(error);
+
+	if (error instanceof NodeApiError) {
+		const data: unknown = error.context?.data;
+		if (isDataObject(data)) {
+			return { ...data, error: message };
+		}
+	}
+
+	return { error: message };
+}
+
+/**
  * The request builder registries of the resources, keyed by the value of the
  * resource parameter.
  *
@@ -474,9 +502,7 @@ export class Coolify implements INodeType {
 				if (this.continueOnFail()) {
 					returnData.push(
 						...this.helpers.constructExecutionMetaData(
-							this.helpers.returnJsonArray({
-								error: error instanceof Error ? error.message : String(error),
-							}),
+							this.helpers.returnJsonArray(continueOnFailOutput(error)),
 							{ itemData: { item: i } },
 						),
 					);
