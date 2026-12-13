@@ -117,7 +117,7 @@ The Coolify node exposes the supported Coolify API operations through n8n's reso
 
 ### Application
 
-The node exposes seven resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, and **Destination**, with 6 operations. The other Coolify resources (services, servers, projects) are not exposed yet.
+The node exposes nine resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, and **DNS Record**, with 9 operations. The other Coolify resources (services, servers, projects) are not exposed yet.
 
 Every operation is sent through the shared transport, so the rate limit and retry policy described below applies to all of them: reads are retried when the server reports a transient failure, writes are never repeated automatically.
 
@@ -359,6 +359,44 @@ The Destination resource exposes the Docker network destinations of a Coolify te
 
 > **Note:** the `Destination UUID` locator of `Get`, `Update` and `Delete` lists every destination of the team through `GET /destinations`, so it needs no server to be selected first. The `Server UUID` locator of `Create` and `List by Server` lists the servers of the team.
 
+### DigitalOcean
+
+The DigitalOcean resource exposes the DigitalOcean cloud provider of a Coolify team through five operations. A cloud provider token (see Cloud Token) identifies the DigitalOcean account: the read operations list what that account can provision, and `Create Server` creates a Droplet and links it as a Coolify server.
+
+#### Creating servers and reading provider options
+
+| Operation       | Description                                                   |
+| --------------- | ------------------------------------------------------------- |
+| `Create Server` | Create a DigitalOcean Droplet and link it as a Coolify server |
+| `Get Images`    | Get available DigitalOcean images for a cloud provider token  |
+| `Get Regions`   | Get available DigitalOcean regions for a cloud provider token |
+| `Get Sizes`     | Get available DigitalOcean sizes for a cloud provider token   |
+| `Get SSH Keys`  | Get SSH keys available to a DigitalOcean cloud provider token |
+
+> **Note:** `Create Server` selects a private key registered with Coolify. A cloud-init script or additional SSH keys require a token with deploy permission. The `Get Images`, `Get Regions`, `Get Sizes` and `Get SSH Keys` operations need only the cloud provider token of the team.
+
+### DNS Record
+
+The DNS Record resource manages the DNS records Coolify creates at Cloudflare for the saved domains of applications and services, through nine operations. `Get Application DNS` and `Get Service DNS` report the DNS status of a resource, the create, replace and release operations manage the individual records, and `List DNS Zones` lists the zones the Cloudflare tokens of the team can access.
+
+#### Managing DNS records and zones
+
+| Operation                        | Description                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Create Application DNS Record`  | Create a DNS record that points a saved domain of the application to its server                               |
+| `Create Service DNS Record`      | Create a DNS record that points a saved domain of the service to its server                                   |
+| `Get Application DNS`            | Get the DNS status of an application, with the addresses of its server and the managed records of its domains |
+| `Get Service DNS`                | Get the DNS status of a service, with the addresses of its server and the managed records of its domains      |
+| `List DNS Zones`                 | List the DNS zones that the Cloudflare tokens of the team can access                                          |
+| `Release Application DNS Record` | Release the managed DNS record of a hostname that the application no longer uses                              |
+| `Release Service DNS Record`     | Release the managed DNS record of a hostname that the service no longer uses                                  |
+| `Replace Application DNS Record` | Point a conflicting record to the server of the application                                                   |
+| `Replace Service DNS Record`     | Point a conflicting record to the server of the service                                                       |
+
+> **Note:** a create operation adopts an existing record with the same address. When another record uses the hostname, the request is answered with HTTP 409; with Continue On Fail enabled, the conflict is returned in the output of the failed item, ready to be wired into `Replace Application DNS Record` or `Replace Service DNS Record`. A replace operation points the conflicting record only when it still has the value from that conflict, a record that changed since is answered with HTTP 400. `Release Application DNS Record` and `Release Service DNS Record` delete the record at Cloudflare only when it is switched on, Coolify created the record, the record did not change, and no other resource uses the hostname.
+>
+> **Note:** `List DNS Zones` requires admin or owner access to the team; a token without it is answered with HTTP 403.
+
 Operation parameters, filters, and available fields vary by endpoint. Refer to the operation descriptions in the n8n editor and the [Coolify API documentation](https://coolify.io/docs/api/overview) for endpoint-specific requirements.
 
 This list describes the resources currently implemented in the integration. Additional resources and operations can be introduced in future releases.
@@ -514,6 +552,32 @@ Releases are published by GitHub Actions, never from a local machine, so that ev
 - [GitHub repository](https://github.com/sinehypernova-0718/n8n-nodes-coolify) — source code, issues, and contributions.
 
 ## 📝 Version history
+
+### v0.3.0
+
+Adds the DigitalOcean and DNS Record resources, taking the node to nine resources.
+
+Adds the DigitalOcean resource, introducing five operations for creating DigitalOcean servers and reading the provider options of a cloud provider token:
+
+- **Create Server** — Create a DigitalOcean Droplet and link it as a Coolify server.
+- **Get Images** — Get available DigitalOcean images for a cloud provider token.
+- **Get Regions** — Get available DigitalOcean regions for a cloud provider token.
+- **Get Sizes** — Get available DigitalOcean sizes for a cloud provider token.
+- **Get SSH Keys** — Get SSH keys available to a DigitalOcean cloud provider token.
+
+Adds the DNS Record resource, introducing nine operations for managing the Cloudflare DNS records of applications and services and listing the DNS zones a team can access:
+
+- **Create Application DNS Record** — Create a DNS record that points a saved domain of the application to its server.
+- **Create Service DNS Record** — Create a DNS record that points a saved domain of the service to its server.
+- **Get Application DNS** — Get the DNS status of an application, with the addresses of its server and the managed records of its domains.
+- **Get Service DNS** — Get the DNS status of a service, with the addresses of its server and the managed records of its domains.
+- **List DNS Zones** — List the DNS zones that the Cloudflare tokens of the team can access.
+- **Release Application DNS Record** — Release the managed DNS record of a hostname that the application no longer uses.
+- **Release Service DNS Record** — Release the managed DNS record of a hostname that the service no longer uses.
+- **Replace Application DNS Record** — Point a conflicting record to the server of the application.
+- **Replace Service DNS Record** — Point a conflicting record to the server of the service.
+
+The release also bounds the service database discovery of the Deployment resource, sends `instant_validate` explicitly when a DigitalOcean server is created, groups the DNS optional fields, enforces hostname limits on the DNS operations, fixes the release workflow and restores the `pnpm run typecheck` script.
 
 ### v0.2.0
 
