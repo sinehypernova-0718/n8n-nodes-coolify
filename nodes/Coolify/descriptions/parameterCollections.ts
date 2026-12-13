@@ -100,6 +100,12 @@ const COLLECTION_LABELS: Record<string, string> = {
 	getSizes: 'Provider Options',
 	getSshKeys: 'Provider Options',
 	createServer: 'Server Options',
+	createApplicationDnsRecord: 'DNS Record Options',
+	createServiceDnsRecord: 'DNS Record Options',
+	releaseApplicationDnsRecord: 'DNS Record Options',
+	releaseServiceDnsRecord: 'DNS Record Options',
+	replaceApplicationDnsRecord: 'DNS Record Options',
+	replaceServiceDnsRecord: 'DNS Record Options',
 };
 
 function isNodeProperty(value: unknown): value is INodeProperties {
@@ -122,7 +128,8 @@ export function groupOptionalParameters(
 		| 'auditEvent'
 		| 'deployment'
 		| 'destination'
-		| 'digitalOcean',
+		| 'digitalOcean'
+		| 'dns',
 ): INodeProperties[] {
 	const groups = new Map<string, INodeProperties[]>();
 	const retained: INodeProperties[] = [];

@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 
+import { groupOptionalParameters } from '../parameterCollections';
 import { DNS_FIELDS, dnsFieldProperty } from '../../requests/dns/dnsFields';
 
 /**
@@ -9,7 +10,7 @@ import { DNS_FIELDS, dnsFieldProperty } from '../../requests/dns/dnsFields';
  * operation is only listed here once its request builder exists, so the
  * editor never offers an operation that the node cannot execute.
  */
-export const dnsFields: INodeProperties[] = [
+const dnsProperties: INodeProperties[] = [
 	{
 		displayName: 'Operation',
 		name: 'operation',
@@ -326,6 +327,9 @@ export const dnsFields: INodeProperties[] = [
 		},
 	},
 ];
+
+/** The DNS fields with optional fields grouped into operation collections (version 2). */
+export const dnsFields = groupOptionalParameters(dnsProperties, 'dns');
 
 /**
  * The warning of a release DNS operation.

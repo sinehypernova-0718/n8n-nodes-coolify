@@ -106,6 +106,7 @@ export function withOperationCollectionFallback(
 							'deployment',
 							'destination',
 							'digitalOcean',
+							'dns',
 						].includes(resource)
 					) {
 						return getNodeParameter(name, itemIndex, defaultValue);

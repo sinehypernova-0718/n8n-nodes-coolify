@@ -28,13 +28,18 @@
  * or sent without being shown.
  *
  * The contract was verified against the official OpenAPI specification of
- * the Coolify sources (`openapi.yaml`, `main` branch): it publishes no
- * length limit, pattern or enum for `hostname`, `address`, `record_id` or
- * `current`, so this module invents none. It only trims the values and
- * rejects a blank required value before the request is sent, matching the
- * `TrimStrings` middleware and the `ConvertEmptyStringsToNull` conversion
- * the API applies to string fields, under which a blank required value
- * would be rejected by the API anyway. An optional field the user left
+ * the Coolify sources at `v4.7.10` (`openapi.yaml`): it publishes no
+ * pattern or enum for `hostname`, `address`, `record_id` or `current`, so
+ * this module invents none. The upstream controller additionally caps
+ * `hostname` at 255 characters, which the OpenAPI does not publish; that
+ * limit is enforced locally in `readDnsHostname`. The module only trims
+ * the values and rejects a blank required value before the request is
+ * sent, matching the `TrimStrings` middleware and the
+ * `ConvertEmptyStringsToNull` conversion the API applies to string fields,
+ * under which a blank required value would be rejected by the API anyway.
+ * These endpoints are first published in the `v4.6.0` OpenAPI (absent in
+ * `v4.5.0`), so they require a Coolify instance of that era or newer. An
+ * optional field the user left
  * blank is omitted from the body entirely, so the API applies its own
  * default: for `address` that is the `default_address` of the DNS status
  * of the resource, and for `integration_token_uuid` the token that manages
@@ -175,11 +180,19 @@ function readRequiredDnsField(
 }
 
 /**
+ * Maximum length of a DNS hostname. The upstream controller validates the
+ * body field with `max:255` although the published OpenAPI schema carries
+ * no such limit, so the limit is enforced here instead of at the API.
+ */
+const HOSTNAME_MAX_LENGTH = 255;
+
+/**
  * Read and validate the hostname of a DNS record.
  *
  * The hostname is a saved domain of the application or service and is
  * required by every body of this resource, so a caller that needs it
- * rejects a blank value instead of sending one.
+ * rejects a blank value instead of sending one. It is also capped at
+ * {@link HOSTNAME_MAX_LENGTH} characters, mirroring the controller rule.
  *
  * @param ctx The execution context of the node.
  * @param itemIndex Index of the input item the request belongs to.
@@ -191,7 +204,23 @@ export function readDnsHostname(
 	itemIndex: number,
 	purpose: string,
 ): string {
-	return readRequiredDnsField(ctx, itemIndex, DNS_FIELDS.hostname.apiName, 'hostname', purpose);
+	const hostname = readRequiredDnsField(
+		ctx,
+		itemIndex,
+		DNS_FIELDS.hostname.apiName,
+		'hostname',
+		purpose,
+	);
+
+	if (Array.from(hostname).length > HOSTNAME_MAX_LENGTH) {
+		throw new NodeOperationError(
+			ctx.getNode(),
+			`The hostname must be at most ${HOSTNAME_MAX_LENGTH} characters to ${purpose}`,
+			{ itemIndex },
+		);
+	}
+
+	return hostname;
 }
 
 /**

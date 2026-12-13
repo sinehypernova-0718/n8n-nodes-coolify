@@ -1,3 +1,19 @@
+/**
+ * The field contract of the DigitalOcean endpoints.
+ *
+ * The published OpenAPI specification (Coolify `v4.7.10`) publishes no
+ * request body for `POST /servers/digitalocean`, so this contract is sourced
+ * from the upstream controller at the same tag: its `$allowedFields` list is
+ * the boundary of what may be sent, its validators define requiredness
+ * (`cloud_provider_token_uuid` and `cloud_provider_token_id` are
+ * `required_without` each other), and its defaults define the omission
+ * rules below (`enable_ipv6`/`monitoring` default to `true` when omitted,
+ * while an omitted `instant_validate` falls back to whether the token has
+ * deploy ability - which is why the builder always sends it explicitly).
+ * The server `name` constraints (`max:253`, RFC 1123 hostname) are mirrored
+ * locally; `cloud_init_script` YAML/bash validity is deliberately left to
+ * the API, which parses it with a full YAML parser.
+ */
 import {
 	NodeOperationError,
 	type IDataObject,
@@ -31,7 +47,6 @@ export interface DigitalOceanFieldSpec {
 	/** Default applied by the Coolify controller when this optional boolean is omitted. */
 	apiDefault?: boolean;
 	required?: boolean;
-	password?: boolean;
 	placeholder?: string;
 }
 
@@ -44,7 +59,6 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			type: 'string',
 			description: 'Preferred UUID of the DigitalOcean cloud provider token',
 			default: '',
-			password: true,
 		},
 		cloud_provider_token_id: {
 			apiName: 'cloud_provider_token_id',
@@ -52,7 +66,6 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			type: 'string',
 			description: 'Legacy cloud provider token ID for backward compatibility',
 			default: '',
-			password: true,
 		},
 		region: {
 			apiName: 'region',
@@ -127,7 +140,8 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			apiName: 'cloud_init_script',
 			displayName: 'Cloud Init Script',
 			type: 'string',
-			description: 'Optional valid cloud-init YAML to run when the Droplet starts',
+			description:
+				'Optional cloud-init script to run when the Droplet starts; Coolify validates it as YAML or a bash script',
 			default: '',
 		},
 		instant_validate: {
@@ -135,9 +149,8 @@ export const DIGITAL_OCEAN_FIELDS: Record<DigitalOceanFieldSpec['apiName'], Digi
 			displayName: 'Instant Validate',
 			type: 'boolean',
 			description:
-				'Whether to validate the new server immediately. Coolify does not validate immediately when this field is omitted.',
+				'Whether to validate the new server immediately. Sent explicitly, so switching it off stops Coolify from applying its deploy-permission default.',
 			default: false,
-			apiDefault: false,
 		},
 	};
 
@@ -158,7 +171,6 @@ export function digitalOceanFieldProperty(spec: DigitalOceanFieldSpec): INodePro
 	};
 	if (spec.placeholder) property.placeholder = spec.placeholder;
 	if (spec.required) property.required = true;
-	if (spec.password) property.typeOptions = { password: true };
 	if (spec.type === 'numberList') {
 		property.typeOptions = {
 			...property.typeOptions,
@@ -227,6 +239,48 @@ function readImage(ctx: IExecuteFunctions, itemIndex: number): string | number {
 	throw new NodeOperationError(ctx.getNode(), 'Image is required', { itemIndex });
 }
 
+/** Maximum total length of a server name, mirroring the upstream `ValidHostname` rule. */
+const SERVER_NAME_MAX_LENGTH = 253;
+
+/** Maximum length of one dot-separated label of a server name, mirroring `ValidHostname`. */
+const SERVER_NAME_LABEL_MAX_LENGTH = 63;
+
+/**
+ * Read the optional server name, mirroring the upstream RFC 1123 hostname
+ * rule (`max:253`, labels of 1-63 letters/digits/hyphens that neither start
+ * nor end with a hyphen, no leading/trailing or consecutive dots), so an
+ * invalid name fails locally instead of as an API validation error.
+ *
+ * @param ctx The execution context of the node.
+ * @param itemIndex Index of the input item the request belongs to.
+ * @returns The trimmed server name, or an empty string when unset.
+ */
+function readServerName(ctx: IExecuteFunctions, itemIndex: number): string {
+	const name = String(
+		ctx.getNodeParameter(DIGITAL_OCEAN_FIELDS.name.apiName, itemIndex, ''),
+	).trim();
+	if (name === '') return '';
+
+	const fail = (): never => {
+		throw new NodeOperationError(
+			ctx.getNode(),
+			`Server Name must be a valid hostname of at most ${SERVER_NAME_MAX_LENGTH} characters`,
+			{ itemIndex },
+		);
+	};
+
+	if (Array.from(name).length > SERVER_NAME_MAX_LENGTH) fail();
+	if (name.startsWith('.') || name.endsWith('.') || name.includes('..')) fail();
+	for (const label of name.split('.')) {
+		const labelLength = Array.from(label).length;
+		if (labelLength < 1 || labelLength > SERVER_NAME_LABEL_MAX_LENGTH) fail();
+		if (label.startsWith('-') || label.endsWith('-')) fail();
+		if (!/^[a-zA-Z0-9-]+$/.test(label)) fail();
+	}
+
+	return name;
+}
+
 /** Build the JSON request body for the Coolify DigitalOcean server endpoint. */
 export function buildCreateDigitalOceanServerBody(
 	ctx: IExecuteFunctions,
@@ -240,9 +294,7 @@ export function buildCreateDigitalOceanServerBody(
 		private_key_uuid: requiredString(ctx, itemIndex, DIGITAL_OCEAN_FIELDS.private_key_uuid),
 	};
 
-	const name = String(
-		ctx.getNodeParameter(DIGITAL_OCEAN_FIELDS.name.apiName, itemIndex, ''),
-	).trim();
+	const name = readServerName(ctx, itemIndex);
 	if (name !== '') body[DIGITAL_OCEAN_FIELDS.name.apiName] = name;
 
 	for (const field of [DIGITAL_OCEAN_FIELDS.enable_ipv6, DIGITAL_OCEAN_FIELDS.monitoring]) {
@@ -270,14 +322,15 @@ export function buildCreateDigitalOceanServerBody(
 	).trim();
 	if (cloudInit !== '') body[DIGITAL_OCEAN_FIELDS.cloud_init_script.apiName] = cloudInit;
 
+	// Always sent explicitly: when omitted, Coolify defaults instant_validate to
+	// whether the token has deploy ability, so omitting `false` would still
+	// validate a server the user chose not to validate.
 	const instantValidate = ctx.getNodeParameter(
 		DIGITAL_OCEAN_FIELDS.instant_validate.apiName,
 		itemIndex,
-		DIGITAL_OCEAN_FIELDS.instant_validate.apiDefault,
+		false,
 	) as boolean;
-	if (instantValidate !== DIGITAL_OCEAN_FIELDS.instant_validate.apiDefault) {
-		body[DIGITAL_OCEAN_FIELDS.instant_validate.apiName] = instantValidate;
-	}
+	body[DIGITAL_OCEAN_FIELDS.instant_validate.apiName] = instantValidate;
 
 	return body;
 }
