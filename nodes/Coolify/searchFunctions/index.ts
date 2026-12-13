@@ -41,6 +41,13 @@ export async function searchApplications(
 	return { results: await records(this, 'applications', filter ?? '') };
 }
 
+export async function searchServices(
+	this: ILoadOptionsFunctions,
+	filter?: string,
+): Promise<{ results: LocatorOption[] }> {
+	return { results: await records(this, 'services', filter ?? '') };
+}
+
 export async function searchDatabases(
 	this: ILoadOptionsFunctions,
 	filter?: string,

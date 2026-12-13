@@ -153,6 +153,31 @@ export {
 	DESTINATION_NETWORK_PATTERN,
 	type DestinationFieldSpec,
 } from './destination';
+export {
+	buildCreateDnsRecordBody,
+	buildReplaceDnsRecordBody,
+	createApplicationDnsRecordRequest,
+	createServiceDnsRecordRequest,
+	dnsCreateFieldSpecs,
+	dnsFieldProperty,
+	dnsReplaceFieldSpecs,
+	dnsRequestBuilders,
+	getApplicationDnsRequest,
+	getServiceDnsRequest,
+	listDnsZonesRequest,
+	readDeleteRecordFlag,
+	readDnsHostname,
+	releaseApplicationDnsRecordRequest,
+	releaseServiceDnsRecordRequest,
+	replaceApplicationDnsRecordRequest,
+	replaceServiceDnsRecordRequest,
+	requireDnsApplicationUuid,
+	requireDnsRecordHostname,
+	requireDnsServiceUuid,
+	DNS_FIELDS,
+	type DnsFieldSpec,
+	type DnsFieldType,
+} from './dns';
 export type { CoolifyRequest, CoolifyRequestBuilder } from './types';
 export {
 	digitalOceanRequestBuilders,
