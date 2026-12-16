@@ -5,13 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1) - 2026-12-16
+## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1)
 
 ### Commits
 
-- fix(codex): match the node version the codex file declares
-- docs(release): prepare v0.3.1 changelog and version history
-- Release 0.3.1
+- docs(release): prepare v0.3.1 changelog and version history [`0ae6f54`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/0ae6f54cda4ebf38681d86ab58c93a1c599c1b5e)
+- fix(release): repair the release-it hooks and the github release notes [`6102bc7`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/6102bc7b47b599ffd142045a3adb487d19f83397)
+- fix(codex): match the node version the codex file declares [`37cbc15`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/37cbc1580376f4e5fc1d3a9094785dbf390f79d7)
 
 ## [v0.3.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.2.0...v0.3.0) - 2026-12-13
 
