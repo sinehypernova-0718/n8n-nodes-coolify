@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1) - 2026-12-16
+
+### Commits
+
+- fix(codex): match the node version the codex file declares
+- docs(release): prepare v0.3.1 changelog and version history
+- Release 0.3.1
+
 ## [v0.3.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.2.0...v0.3.0) - 2026-12-13
 
 ### Merged
@@ -14,9 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Commits
 
+- docs(release): prepare v0.3.0 changelog and version history [`bcaa844`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/bcaa84460c095d911d1e38aae9fd70be472271af)
 - fix(digitalocean,dns): send instant_validate explicitly, group DNS optionals, enforce hostname limits [`7e955e6`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/7e955e695a7dc6a3d927b7b189e5cc9da9f96657)
 - fix release workflow [`9db3289`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/9db328958d0475d9d259ce42c0bb306ab9a76b62)
 - fix(deployment): bound service database discovery [`de20782`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/de20782d1640c8a1dd111786f763efae388694e8)
+- Release 0.3.0 [`9a7f910`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/9a7f9101fb661bed210d6fb4ff25fba030b5e75e)
 
 ## [v0.2.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.1.4...v0.2.0) - 2026-11-24
 

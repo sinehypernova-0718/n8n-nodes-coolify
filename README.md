@@ -553,6 +553,12 @@ Releases are published by GitHub Actions, never from a local machine, so that ev
 
 ## 📝 Version history
 
+### v0.3.1
+
+Corrects the node metadata so that the published codex file declares the node version the node actually exposes.
+
+The `nodeVersion` of the codex file is now `2.0`, matching the `typeVersion` of the node, which has been 2 since v0.1.4. The metadata had still claimed `1.0`, a mismatch the n8n community node verification flagged. The codex format version, every workflow and every request remains unchanged.
+
 ### v0.3.0
 
 Adds the DigitalOcean and DNS Record resources, taking the node to nine resources.
