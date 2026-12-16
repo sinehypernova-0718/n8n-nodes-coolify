@@ -9,7 +9,7 @@
 		"tag": true,
 		"push": true,
 		"tagName": "v${version}",
-		"changelog": "npx auto-changelog --stdout --unreleased --commit-limit false -u --hide-credit"
+		"changelog": "git --no-pager log --pretty=format:\"- %s ([%h](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/%H))\" ${from}..HEAD"
 	},
 	"npm": {
 		"publish": false
@@ -18,7 +18,7 @@
 		"release": true
 	},
 	"hooks": {
-		"beforeInit": "pnpm run lint && pnpm run build",
-		"afterBump": "npx auto-changelog -p"
+		"before:init": "pnpm run lint && pnpm run build",
+		"after:bump": "pnpm run changelog"
 	}
 }

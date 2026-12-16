@@ -47,7 +47,7 @@
 		"release:local": "release-it",
 		"typecheck": "tsc --noEmit",
 		"prepublishOnly": "n8n-node prerelease",
-		"changelog": "npx auto-changelog -p"
+		"changelog": "npx --yes auto-changelog -p"
 	},
 	"files": [
 		"dist"
