@@ -1,6 +1,6 @@
 {
 	"node": "@sinehypernova-0718/n8n-nodes-coolify.coolify",
-	"nodeVersion": "1.0",
+	"nodeVersion": "2.0",
 	"codexVersion": "1.0",
 	"categories": ["Development", "Utility"],
 	"resources": {
