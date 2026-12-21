@@ -142,10 +142,13 @@ jobs:
         # npm, but this guard keeps a future LTS change from silently breaking
         # the OIDC exchange.
         run: |
-          major=$(npm -v | cut -d. -f1)
-          minor=$(npm -v | cut -d. -f2)
-          if [ "$major" -lt 11 ] || { [ "$major" -eq 11 ] && [ "$minor" -lt 5 ]; }; then
-            echo "::error::npm $(npm -v) is < 11.5.1. OIDC trusted publishing requires npm >= 11.5.1 (Node >= 22.14)."
+          npm_version=$(npm -v)
+          required="11.5.1"
+          # Version-sort the minimum and the installed npm; if the greatest
+          # value is not the installed npm, the installed one is below the
+          # minimum (handles major, minor and patch, e.g. rejects 11.5.0).
+          if [ "$(printf '%s\n' "$required" "$npm_version" | sort -V | tail -n1)" != "$npm_version" ]; then
+            echo "::error::npm $npm_version is < 11.5.1. OIDC trusted publishing requires npm >= 11.5.1 (Node >= 22.14)."
             exit 1
           fi
 
