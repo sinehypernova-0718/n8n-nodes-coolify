@@ -19,15 +19,29 @@
 #
 #   pnpm add -D @n8n/node-cli@latest
 #
+# npm OIDC trusted publishing requires npm CLI >= 11.5.1 and Node >= 22.14.0 in
+# CI. The "Verify npm CLI supports OIDC trusted publishing" step below fails
+# closed if the pinned Node version ships an npm older than that.
+#
 # ---------------------------------------------------------------------------
 # ONE-TIME SETUP
 # ---------------------------------------------------------------------------
 #
-# npm Automation Token:
-#   1. On npmjs.com: Access Tokens -> Generate New Token -> Granular Access Token.
-#      Scope it to this package with "Read and write" publish permission.
-#   2. In GitHub: Settings -> Secrets and variables -> Actions -> New secret.
-#      Name it NPM_TOKEN and paste the token value.
+# OIDC Trusted Publishing (no long-lived secrets):
+#   1. Log in to npmjs.com and open this package's settings.
+#   2. Settings -> Trusted Publishers -> Add a publisher -> GitHub Actions.
+#   3. Fill in:
+#        Organization or user: sinehypernova-0718
+#        Repository:           n8n-nodes-coolify
+#        Workflow filename:    publish.yml
+#        Environment:          (leave blank)
+#   4. In "Allowed actions", ENABLE "npm publish" - new trusted-publisher
+#      configs default to stage-only, which would block direct publishing.
+#   5. Leave the NPM_TOKEN secret unset: GitHub's OIDC token is used instead.
+#      Provenance is attached automatically (public repo + public package).
+#
+# There is no token path in this workflow. The npm CLI authenticates via the
+# GitHub OIDC exchange, so no automation token is stored in this repository.
 #
 # ---------------------------------------------------------------------------
 # TAG CONVENTION
@@ -35,8 +49,7 @@
 #
 # This workflow triggers on tags matching "v*.*.*" (e.g. v0.1.0, v0.2.0,
 # v1.2.3-rc.1). This is the format produced by release-it (see
-# .release-it.json) and by `pnpm run release:local`. The repository has no
-# published release history yet, so the "v" prefix is adopted from the start.
+# .release-it.json) and by `pnpm run release:local`.
 #
 # It can also be run manually from the Actions tab ("Run workflow"), which
 # builds and publishes from the latest v*.*.* tag.
@@ -62,6 +75,11 @@
 # is what allows the `prepublishOnly` guard (`n8n-node prerelease`) to pass -
 # without it, the publish step fails by design. The publish uses `--access
 # public`, which is required for first-time publication of a scoped package.
+#
+# With the trusted publisher configured on npmjs.com and no NPM_TOKEN present,
+# the npm CLI authenticates through the GitHub OIDC exchange (requires
+# id-token: write above) and npm attaches a provenance attestation
+# automatically.
 
 name: Publish
 
@@ -77,7 +95,8 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      # Required to mint an OIDC token for npm provenance attestation.
+      # Required to mint an OIDC token for npm trusted publishing and
+      # provenance attestation.
       id-token: write
       # Scoped down from the default (write) for least-privilege publishing.
       contents: read
@@ -108,9 +127,30 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          # Pinned LTS: ships npm >= 11.5.1, required for OIDC trusted publishing.
+          node-version: '24.x'
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
+          # No `registry-url` on purpose: setup-node would write
+          # `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}` to .npmrc,
+          # which expands to an empty token when NODE_AUTH_TOKEN is unset. npm
+          # then treats auth as configured and never starts the OIDC exchange
+          # (ENEEDAUTH/E404) - see actions/setup-node#1551.
+
+      - name: Verify npm CLI supports OIDC trusted publishing
+        # Fails closed before any publish attempt: trusted publishing requires
+        # npm >= 11.5.1 (Node >= 22.14). The pinned Node LTS ships a recent
+        # npm, but this guard keeps a future LTS change from silently breaking
+        # the OIDC exchange.
+        run: |
+          npm_version=$(npm -v)
+          required="11.5.1"
+          # Version-sort the minimum and the installed npm; if the greatest
+          # value is not the installed npm, the installed one is below the
+          # minimum (handles major, minor and patch, e.g. rejects 11.5.0).
+          if [ "$(printf '%s\n' "$required" "$npm_version" | sort -V | tail -n1)" != "$npm_version" ]; then
+            echo "::error::npm $npm_version is < 11.5.1. OIDC trusted publishing requires npm >= 11.5.1 (Node >= 22.14)."
+            exit 1
+          fi
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -159,19 +199,6 @@ jobs:
             fi
           fi
 
-      - name: Verify NPM_TOKEN is configured
-        # Fails closed before any authentication or publish attempt is made.
-        # The token value is only tested for emptiness and is never printed.
-        if: steps.published.outputs.skip == 'false'
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$NPM_TOKEN" ]; then
-            echo "::error::NPM_TOKEN secret is not set (or is empty). Publishing requires npm authentication."
-            exit 1
-          fi
-          echo "NPM_TOKEN is configured."
-
       - name: Publish to npm
         # `n8n-node release` (which is `pnpm run release`) detects CI via
         # GITHUB_ACTIONS and runs: lint + build + `npm publish` with provenance.
@@ -179,11 +206,10 @@ jobs:
         # (`n8n-node prerelease`) to pass - without it, publication fails by
         # design. NPM_CONFIG_ACCESS has npm treat it as `--access public`,
         # which is required for the first publication of a scoped package.
-        # NODE_AUTH_TOKEN is the secret that actions/setup-node writes into the
-        # project .npmrc, so the token itself is never written to disk here.
+        # Authentication is handled by npm's OIDC exchange against the trusted
+        # publisher configured on npmjs.com; no token is present in this run.
         if: steps.published.outputs.skip == 'false'
         run: pnpm run release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_MODE: 'true'
           NPM_CONFIG_ACCESS: 'public'
