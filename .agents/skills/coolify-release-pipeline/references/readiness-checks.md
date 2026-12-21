@@ -63,14 +63,15 @@ generate it during the release.
 
 `.github/workflows/publish.yml`:
 
-| Check                   | Expected                                                                     |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| Trigger                 | `on.push.tags: ['v*.*.*']` — a tag push publishes; a GitHub Release does not |
-| Provenance              | `permissions.id-token: write`                                                |
-| Tag/version guard       | fails when `v<package.json version>` differs from the tag                    |
-| Already-published guard | skips when npm already serves the version                                    |
-| Token guard             | fails closed when `NPM_TOKEN` is empty                                       |
-| Publish command         | `pnpm run release` with `RELEASE_MODE` and `NPM_CONFIG_ACCESS: public`       |
+| Check                   | Expected                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| Trigger                 | `on.push.tags: ['v*.*.*']` — a tag push publishes; a GitHub Release does not  |
+| Provenance              | `permissions.id-token: write`                                                 |
+| OIDC guard              | fails closed when npm is `< 11.5.1` (the npm CLI version guard)               |
+| Tag/version guard       | fails when `v<package.json version>` differs from the tag                     |
+| Already-published guard | skips when npm already serves the version                                     |
+| No token path           | no `NPM_TOKEN` / `NODE_AUTH_TOKEN` anywhere; setup-node has no `registry-url` |
+| Publish command         | `pnpm run release` with `RELEASE_MODE` and `NPM_CONFIG_ACCESS: public`        |
 
 ## F — tree, gates and what ships
 

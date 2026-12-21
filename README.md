@@ -534,8 +534,7 @@ Releases are published by GitHub Actions, never from a local machine, so that ev
 
 ### Required repository configuration
 
-- A repository secret named `NPM_TOKEN` holding an npm granular access token with **read and write** publish permission for `@sinehypernova-0718/n8n-nodes-coolify`.
-  Alternatively, configure [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) for this repository and the `publish.yml` workflow, and leave `NPM_TOKEN` unset.
+- An [npm Trusted Publisher](https://docs.npmjs.com/trusted-publishers) configured on npmjs.com for the `publish.yml` workflow: organization or user `sinehypernova-0718`, repository `n8n-nodes-coolify`, workflow filename `publish.yml`, with **npm publish** enabled in the allowed actions. No `NPM_TOKEN` repository secret is used — the npm CLI authenticates through GitHub's OIDC exchange.
 - The default branch must be `master`; CI and the publish workflow are configured for it.
 - On self-hosted Coolify instances, an administrator must enable API access for the token's team.
 
