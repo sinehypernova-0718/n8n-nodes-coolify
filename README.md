@@ -19,12 +19,14 @@
 ## ✨ Features
 
 - **Coolify API v1 integration** — interact with the Coolify REST API directly from n8n workflows.
+- **Coolify minimum version** — GitHub App operations require Coolify [v4.7.13](https://github.com/coollabsio/coolify/releases/tag/v4.7.13) or later.
 - **API token authentication** — authorize API requests with a Coolify API token sent as a bearer token.
 - **Native n8n interface** — select resources, operations, and parameters through the workflow editor.
 - **Application management** — 42 operations on the `Application` resource, including creation, lifecycle, environment variables, storages, backups, destinations, and tags.
 - **Audit events** — list the team audit events on the `Audit Event` resource, paginated and filterable.
 - **Cloud init scripts** — create, read, update, and delete the reusable cloud init scripts of the team on the `Cloud Init Script` resource.
 - **Cloud tokens** — list, inspect, create, rename, delete, and validate the cloud provider tokens of the team on the `Cloud Token` resource.
+- **GitHub Apps** — create, update, delete, list, and load repositories and branches for GitHub App sources.
 - **Deployments** — deploy applications, services and databases, and cancel, get or list the deployments of a team on the `Deployment` resource.
 - **Destinations** — create, read, update, delete and list the Docker network destinations of a team on the `Destination` resource.
 - **Preview deployments** — open, list, inspect, and delete preview deployments for pull requests.
@@ -117,7 +119,7 @@ The Coolify node exposes the supported Coolify API operations through n8n's reso
 
 ### Application
 
-The node exposes ten resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, **DNS Record**, with 9 operations, and **Gitea App**, with the List operation. The other Coolify resources (services, servers, projects) are not exposed yet.
+The node exposes eleven resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, **DNS Record**, with 9 operations, **Gitea App**, with the List operation, and **GitHub App**, with 6 operations. GitHub App operations require Coolify v4.7.13 or later. The other Coolify resources (services, servers, projects) are not exposed yet.
 
 Every operation is sent through the shared transport, so the rate limit and retry policy described below applies to all of them: reads are retried when the server reports a transient failure, writes are never repeated automatically.
 
@@ -403,9 +405,22 @@ The Gitea App resource lists the Gitea apps available to the current team, inclu
 
 Requires Coolify v4.7.0 or later.
 
-| Operation | Description |
-| --------- | ----------- |
+| Operation | Description                                                      |
+| --------- | ---------------------------------------------------------------- |
 | `List`    | List all Gitea apps for the current team and system-wide sources |
+
+### GitHub App
+
+The GitHub App resource requires Coolify v4.7.13 or later. Create requires a webhook secret on that release, even though the published OpenAPI marks it optional. Coolify v4.7.13 only stores `is_system_wide` on self-hosted instances; cloud instances ignore that setting.
+
+| Operation                               | Description                                                 |
+| --------------------------------------- | ----------------------------------------------------------- |
+| `Create`                                | Create a GitHub App source for the current team             |
+| `Delete`                                | Delete a GitHub App source that is not used by applications |
+| `List`                                  | List GitHub App sources available to the current team       |
+| `Load Branches For a GitHub Repository` | Load branches from a repository available to a GitHub App   |
+| `Load Repositories For a GitHub App`    | Load repositories available to a GitHub App installation    |
+| `Update`                                | Update selected fields of a GitHub App source               |
 
 Operation parameters, filters, and available fields vary by endpoint. Refer to the operation descriptions in the n8n editor and the [Coolify API documentation](https://coolify.io/docs/api/overview) for endpoint-specific requirements.
 

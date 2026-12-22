@@ -46,6 +46,22 @@ export {
 export { auditEventRequestBuilders, listAuditEventsRequest } from './auditEvent';
 export { giteaAppRequestBuilders, listGiteaAppsRequest } from './giteaApp';
 export {
+	buildGitHubAppBody,
+	createGithubAppRequest,
+	deleteGithubAppRequest,
+	githubAppFieldProperty,
+	githubAppFieldSpecs,
+	githubAppRequestBuilders,
+	listGithubAppsRequest,
+	loadGithubAppRepositoriesRequest,
+	loadGithubRepositoryBranchesRequest,
+	requireGithubAppId,
+	requireGithubRepositorySegment,
+	updateGithubAppRequest,
+	GITHUB_APP_FIELDS,
+	type GitHubAppFieldSpec,
+} from './githubApp';
+export {
 	buildCreateCloudInitScriptBody,
 	buildUpdateCloudInitScriptBody,
 	cloudInitScriptFieldProperty,

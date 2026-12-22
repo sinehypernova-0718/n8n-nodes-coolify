@@ -100,6 +100,8 @@ const COLLECTION_LABELS: Record<string, string> = {
 	getSizes: 'Provider Options',
 	getSshKeys: 'Provider Options',
 	createServer: 'Server Options',
+	createGithubApp: 'GitHub App Options',
+	updateGithubApp: 'GitHub App Options',
 	createApplicationDnsRecord: 'DNS Record Options',
 	createServiceDnsRecord: 'DNS Record Options',
 	releaseApplicationDnsRecord: 'DNS Record Options',
@@ -129,7 +131,8 @@ export function groupOptionalParameters(
 		| 'deployment'
 		| 'destination'
 		| 'digitalOcean'
-		| 'dns',
+		| 'dns'
+		| 'githubApp',
 ): INodeProperties[] {
 	const groups = new Map<string, INodeProperties[]>();
 	const retained: INodeProperties[] = [];

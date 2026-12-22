@@ -22,6 +22,7 @@ import {
 	digitalOceanFields,
 	dnsFields,
 	giteaAppFields,
+	githubAppFields,
 } from './descriptions';
 import {
 	applicationRequestBuilders,
@@ -34,6 +35,7 @@ import {
 	digitalOceanRequestBuilders,
 	dnsRequestBuilders,
 	giteaAppRequestBuilders,
+	githubAppRequestBuilders,
 	type CoolifyRequestBuilder,
 	type CoolifyRequest,
 } from './requests';
@@ -131,6 +133,7 @@ const resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuild
 	digitalOcean: digitalOceanRequestBuilders,
 	dns: dnsRequestBuilders,
 	giteaApp: giteaAppRequestBuilders,
+	githubApp: githubAppRequestBuilders,
 };
 
 /**
@@ -148,6 +151,7 @@ const resourceLabels: Record<string, string> = {
 	digitalOcean: 'DigitalOcean',
 	dns: 'DNS Record',
 	giteaApp: 'Gitea App',
+	githubApp: 'GitHub App',
 };
 
 /** Maximum page size documented by the Coolify audit events endpoint. */
@@ -389,6 +393,11 @@ const nodeProperties: INodeProperties[] = [
 				value: 'giteaApp',
 				description: 'List the Gitea apps available to a Coolify team',
 			},
+			{
+				name: 'GitHub App',
+				value: 'githubApp',
+				description: 'Manage the GitHub Apps connected to a Coolify team',
+			},
 		],
 		default: 'application',
 	},
@@ -402,6 +411,7 @@ const nodeProperties: INodeProperties[] = [
 	...digitalOceanFields,
 	...dnsFields,
 	...giteaAppFields,
+	...githubAppFields,
 ];
 
 export class Coolify implements INodeType {
