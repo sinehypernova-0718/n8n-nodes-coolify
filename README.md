@@ -401,6 +401,8 @@ The DNS Record resource manages the DNS records Coolify creates at Cloudflare fo
 
 The Gitea App resource lists the Gitea apps available to the current team, including system-wide sources.
 
+Requires Coolify v4.7.0 or later.
+
 | Operation | Description |
 | --------- | ----------- |
 | `List`    | List all Gitea apps for the current team and system-wide sources |
