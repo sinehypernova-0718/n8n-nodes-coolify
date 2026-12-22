@@ -416,7 +416,7 @@ export class Coolify implements INodeType {
 		version: [1, 2],
 		subtitle: '={{$parameter["operation"]}}',
 		description:
-			'Manage Coolify applications, audit events, cloud init scripts, cloud tokens, databases, deployments, destinations, DigitalOcean servers and DNS records from your n8n workflows.',
+			'Interact with the Coolify API to manage infrastructure, deployments, and related resources through n8n workflows.',
 		defaults: {
 			name: 'Coolify',
 		},
