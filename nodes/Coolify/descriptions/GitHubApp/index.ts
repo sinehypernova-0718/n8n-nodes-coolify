@@ -1,0 +1,1 @@
+export { githubAppFields } from './GitHubAppDescription';

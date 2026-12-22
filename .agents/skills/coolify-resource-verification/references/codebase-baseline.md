@@ -1,14 +1,14 @@
 # Codebase Baseline
 
 Facts to establish before auditing. Treat every line as **VERIFIED against the working
-tree** at the time this reference was written (`master` at `de20782`); re-check paths
-and counts after any change. Counts recorded here are a starting map, never a substitute
-for reconciling the description, registry and dispatch yourself.
+tree** at the time this reference was updated; re-check paths and counts after any
+change. Counts recorded here are a starting map, never a substitute for reconciling the
+description, registry and dispatch yourself.
 
 ## Package identity
 
 - Name: `@sinehypernova-0718/n8n-nodes-coolify`
-- Version: `0.2.0` (re-read `package.json`; it moves)
+- Version: `0.3.1` (re-read `package.json`; it moves)
 - Package manager: `pnpm@12.4.2`
 - Node API version: `1` (`n8n.n8nNodesApiVersion`)
 - Strict mode: `n8n.strict: true`
@@ -17,11 +17,9 @@ for reconciling the description, registry and dispatch yourself.
 - Dev tooling: `@n8n/node-cli` (`*`), ESLint 9.29.0, Prettier 3.8.3, TypeScript 5.9.3,
   release-it 20.2.0
 - Scripts: `build`, `build:watch`, `dev`, `lint`, `lint:fix`, `release`,
-  `release:local`, `prepublishOnly`, `changelog`
-- **No `test` script. No `typecheck` script.** Note the drift: `AGENTS.md` §6's command
-  table lists `pnpm run typecheck`, but `package.json` defines no such script — verify
-  gates from `package.json` and CI on every audit, and report a missing gate as
-  **not run**, never as passed.
+  `release:local`, `typecheck`, `prepublishOnly`, `changelog`
+- **No `test` script.** The available gates are `typecheck`, `lint` and `build`; verify
+  them from `package.json` and CI on every audit.
 
 ## Node and credential
 
@@ -57,7 +55,11 @@ committed.
 | `database`        | `descriptions/Database/DatabaseDescription.ts`               | `databaseRequestBuilders`        |         17 |
 | `deployment`      | `descriptions/Deployment/DeploymentDescription.ts`           | `deploymentRequestBuilders`      |          5 |
 | `destination`     | `descriptions/Destination/DestinationDescription.ts`         | `destinationRequestBuilders`     |          6 |
-| **Total**         |                                                              |                                  |     **82** |
+| `digitalOcean`    | `descriptions/DigitalOcean/DigitalOceanDescription.ts`       | `digitalOceanRequestBuilders`    |          5 |
+| `dns`             | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
+| `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
+| `githubApp`       | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
+| **Total**         |                                                              |                                  |    **103** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -79,6 +81,13 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
   `delete`, `get`, `getLogs`, `list`, `restart`, `start`, `stop`, `update`
 - `deployment`: `cancel`, `deploy`, `get`, `list`, `listApplicationDeployments`
 - `destination`: `create`, `delete`, `get`, `list`, `listByServer`, `update`
+- `digitalOcean`: `createServer`, `getImages`, `getRegions`, `getSizes`, `getSshKeys`
+- `dns`: `createApplicationDnsRecord`, `createServiceDnsRecord`, `getApplicationDns`,
+  `getServiceDns`, `listZones`, `releaseApplicationDnsRecord`,
+  `releaseServiceDnsRecord`, `replaceApplicationDnsRecord`, `replaceServiceDnsRecord`
+- `giteaApp`: `list`
+- `githubApp`: `createGithubApp`, `deleteGithubApp`, `list`,
+  `loadGithubAppRepositories`, `loadGithubRepositoryBranches`, `updateGithubApp`
 
 Reconcile on every audit:
 
@@ -93,9 +102,9 @@ No test enforces this. A single drift is a finding.
 ## Layered architecture map
 
 - `nodes/Coolify/Coolify.node.ts` — class `Coolify implements INodeType`.
-  - `nodeProperties` = the `resource` selector + `...applicationFields`,
-    `...auditEventFields`, `...cloudInitScriptFields`, `...cloudTokenFields`,
-    `...databaseFields`, `...deploymentFields`, `...destinationFields`.
+  - `nodeProperties` = the resource selector plus the field arrays of all eleven
+    resources, including `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`,
+    and `...githubAppFields`.
   - `resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuilder>>`
     maps each resource value to its own registry (dispatch is per resource, so an
     operation value of one resource can never reach another resource's builder).
@@ -118,7 +127,7 @@ searchDestinations, searchGlobalDestinations, searchEnvironments }`;
   (`applicationCreateFields.ts`, `applicationUpdateFields.ts`,
   `applicationFieldProperties.ts`, `storageBackupScheduleFields.ts`,
   `databaseCreateFields.ts`, `databaseUpdateFields.ts`, `databaseFieldProperties.ts`);
-  per-resource `index.ts` barrels; `descriptions/index.ts` re-exports the seven
+  per-resource `index.ts` barrels; `descriptions/index.ts` re-exports the eleven
   `<resource>Fields` arrays.
 - `nodes/Coolify/descriptions/parameterCollections.ts` — `groupOptionalParameters`
   and the version 1/2 optional-field rewriting. Its resource union and the hardcoded
