@@ -51,7 +51,7 @@ with a memory is itself a finding.
 
 ## Repository baseline (working tree is the truth)
 
-The node currently exposes **seven resources** and **82 operations**:
+The node currently exposes **eleven resources** and **103 operations**:
 
 | resource value    | label             | description file                                             | registry symbol                  | operations |
 | ----------------- | ----------------- | ------------------------------------------------------------ | -------------------------------- | ---------: |
@@ -62,6 +62,10 @@ The node currently exposes **seven resources** and **82 operations**:
 | `database`        | Database          | `descriptions/Database/DatabaseDescription.ts`               | `databaseRequestBuilders`        |         17 |
 | `deployment`      | Deployment        | `descriptions/Deployment/DeploymentDescription.ts`           | `deploymentRequestBuilders`      |          5 |
 | `destination`     | Destination       | `descriptions/Destination/DestinationDescription.ts`         | `destinationRequestBuilders`     |          6 |
+| `digitalOcean`    | DigitalOcean      | `descriptions/DigitalOcean/DigitalOceanDescription.ts`       | `digitalOceanRequestBuilders`    |          5 |
+| `dns`             | DNS Record        | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
+| `giteaApp`        | Gitea App         | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
+| `githubApp`       | GitHub App        | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
 
 Reconcile by hand on every audit: `action:` entries in a description file must equal
 keys in its `<resource>RequestBuilders` registry, and the resource must appear in

@@ -60,7 +60,7 @@ const githubAppProperties: INodeProperties[] = [
 		],
 	},
 	{
-		displayName: 'GitHub App ID',
+		displayName: 'Coolify GitHub App ID',
 		name: 'githubAppId',
 		type: 'number',
 		default: 0,

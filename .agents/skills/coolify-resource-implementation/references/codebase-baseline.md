@@ -57,7 +57,8 @@ at runtime. The token must never be read, logged, echoed or committed.
 | `digitalOcean`    | `descriptions/DigitalOcean/DigitalOceanDescription.ts`       | `digitalOceanRequestBuilders`    |          5 |
 | `dns`             | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
 | `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
-| **Total**         |                                                              |                                  |     **97** |
+| `githubApp`       | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
+| **Total**         |                                                              |                                  |    **103** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -84,6 +85,8 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
   `releaseServiceDnsRecord`, `replaceApplicationDnsRecord`,
   `replaceServiceDnsRecord`
 - `giteaApp`: `list`
+- `githubApp`: `createGithubApp`, `deleteGithubApp`, `list`,
+  `loadGithubAppRepositories`, `loadGithubRepositoryBranches`, `updateGithubApp`
 
 Reconcile on every implementation:
 
@@ -101,7 +104,7 @@ No test enforces this. A single drift is a defect.
   - `nodeProperties` = the `resource` selector + `...applicationFields`,
     `...auditEventFields`, `...cloudInitScriptFields`, `...cloudTokenFields`,
     `...databaseFields`, `...deploymentFields`, `...destinationFields`,
-    `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`.
+    `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`, `...githubAppFields`.
   - `resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuilder>>`
     maps each resource value to its own registry (dispatch is per resource).
   - `resourceLabels: Record<string, string>` holds the singular display labels.
