@@ -577,6 +577,10 @@ Releases are published by GitHub Actions, never from a local machine, so that ev
 
 ## 📝 Version history
 
+### v0.4.0
+
+Adds the GitHub Apps resource and a list operation for Gitea Apps. Updates the node description and prepares npm publishing through GitHub Actions with OIDC trusted publishing.
+
 ### v0.3.1
 
 Corrects the node metadata so that the published codex file declares the node version the node actually exposes.
