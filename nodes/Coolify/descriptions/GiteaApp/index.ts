@@ -1,0 +1,1 @@
+export { giteaAppFields } from './GiteaAppDescription';

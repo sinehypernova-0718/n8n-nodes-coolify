@@ -7,3 +7,4 @@ export { deploymentFields } from './Deployment';
 export { destinationFields } from './Destination';
 export { digitalOceanFields } from './DigitalOcean';
 export { dnsFields } from './Dns';
+export { giteaAppFields } from './GiteaApp';

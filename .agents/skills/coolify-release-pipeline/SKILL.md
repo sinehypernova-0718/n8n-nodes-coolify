@@ -114,3 +114,16 @@ version once visible, and the GitHub Release URL.
 The changelog block generated at release time has **no date** and omits its own
 `Release <version>` commit, because the tag and that commit are created moments later. Both
 appear at the next regeneration. This is expected; do not hand-edit the block.
+
+## Reference files
+
+| File                                                                 | Read it for                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [`references/readiness-checks.md`](references/readiness-checks.md)   | The full check matrix A–F, with commands, expected and report shape.           |
+| [`references/codebase-baseline.md`](references/codebase-baseline.md) | Where everything lives: package, tooling, codex file, workflows, tag history.  |
+| [`references/release-execution.md`](references/release-execution.md) | The ordered runbook: audit → approval → release → verify, with exact commands. |
+| [`references/defect-patterns.md`](references/defect-patterns.md)     | Release failure classes (R1–R10) with verified repo instances.                 |
+| [`references/mcp-methodology.md`](references/mcp-methodology.md)     | Connector-by-connector usage for release work, discovery, fallbacks.           |
+
+Related skills: `coolify-resource-implementation` (builds the code this skill ships),
+`coolify-resource-verification` (proves it correct before it ships).

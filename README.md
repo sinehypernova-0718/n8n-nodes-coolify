@@ -117,7 +117,7 @@ The Coolify node exposes the supported Coolify API operations through n8n's reso
 
 ### Application
 
-The node exposes nine resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, and **DNS Record**, with 9 operations. The other Coolify resources (services, servers, projects) are not exposed yet.
+The node exposes ten resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, **DNS Record**, with 9 operations, and **Gitea App**, with the List operation. The other Coolify resources (services, servers, projects) are not exposed yet.
 
 Every operation is sent through the shared transport, so the rate limit and retry policy described below applies to all of them: reads are retried when the server reports a transient failure, writes are never repeated automatically.
 
@@ -396,6 +396,16 @@ The DNS Record resource manages the DNS records Coolify creates at Cloudflare fo
 > **Note:** a create operation adopts an existing record with the same address. When another record uses the hostname, the request is answered with HTTP 409; with Continue On Fail enabled, the conflict is returned in the output of the failed item, ready to be wired into `Replace Application DNS Record` or `Replace Service DNS Record`. A replace operation points the conflicting record only when it still has the value from that conflict, a record that changed since is answered with HTTP 400. `Release Application DNS Record` and `Release Service DNS Record` delete the record at Cloudflare only when it is switched on, Coolify created the record, the record did not change, and no other resource uses the hostname.
 >
 > **Note:** `List DNS Zones` requires admin or owner access to the team; a token without it is answered with HTTP 403.
+
+### Gitea App
+
+The Gitea App resource lists the Gitea apps available to the current team, including system-wide sources.
+
+Requires Coolify v4.7.0 or later.
+
+| Operation | Description |
+| --------- | ----------- |
+| `List`    | List all Gitea apps for the current team and system-wide sources |
 
 Operation parameters, filters, and available fields vary by endpoint. Refer to the operation descriptions in the n8n editor and the [Coolify API documentation](https://coolify.io/docs/api/overview) for endpoint-specific requirements.
 

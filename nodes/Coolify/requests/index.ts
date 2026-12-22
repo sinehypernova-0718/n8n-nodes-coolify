@@ -44,6 +44,7 @@ export {
 	updateStorageRequest,
 } from './application';
 export { auditEventRequestBuilders, listAuditEventsRequest } from './auditEvent';
+export { giteaAppRequestBuilders, listGiteaAppsRequest } from './giteaApp';
 export {
 	buildCreateCloudInitScriptBody,
 	buildUpdateCloudInitScriptBody,
