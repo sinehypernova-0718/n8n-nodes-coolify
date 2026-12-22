@@ -5,11 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1)
+## [v0.4.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.1...v0.4.0)
+
+### Merged
+
+- feat: add GitHub Apps resource [`#26`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/pull/26)
+- feat(gitea-app): add list operation [`#25`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/pull/25)
+- chore(ci): publish to npm via OIDC trusted publishing [`#24`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/pull/24)
+
+### Commits
+
+- docs(skills): add the release pipeline and readiness skill [`54d8115`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/54d81153992235cd15ddd43879ea70f65a972006)
+- docs(release): defer changelog generation to release hook [`194ee03`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/194ee03d5d64003cd21eeb435c810e71bc455a59)
+- fix: description of the node [`3cfb81c`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/3cfb81c6e5c86771d5125b7f6baf79ec85bd58b6)
+
+## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1) - 2026-12-16
 
 ### Commits
 
 - docs(release): prepare v0.3.1 changelog and version history [`0ae6f54`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/0ae6f54cda4ebf38681d86ab58c93a1c599c1b5e)
+- Release 0.3.1 [`aa6d300`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/aa6d300ca5906aca8d8914b7eb8dc94ee21e62a0)
 - fix(release): repair the release-it hooks and the github release notes [`6102bc7`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/6102bc7b47b599ffd142045a3adb487d19f83397)
 - fix(codex): match the node version the codex file declares [`37cbc15`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/37cbc1580376f4e5fc1d3a9094785dbf390f79d7)
 
