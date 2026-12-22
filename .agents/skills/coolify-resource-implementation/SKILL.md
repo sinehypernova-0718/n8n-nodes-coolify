@@ -59,7 +59,7 @@ Implementation is **write-mode but approval-gated**:
 
 ## Repository baseline (working tree is the truth)
 
-The node currently exposes **nine resources** and **96 operations**:
+The node currently exposes **ten resources** and **97 operations**:
 
 | resource value    | label             | description file                                             | registry symbol                  | operations |
 | ----------------- | ----------------- | ------------------------------------------------------------ | -------------------------------- | ---------: |
@@ -72,6 +72,7 @@ The node currently exposes **nine resources** and **96 operations**:
 | `destination`     | Destination       | `descriptions/Destination/DestinationDescription.ts`         | `destinationRequestBuilders`     |          6 |
 | `digitalOcean`    | DigitalOcean      | `descriptions/DigitalOcean/DigitalOceanDescription.ts`       | `digitalOceanRequestBuilders`    |          5 |
 | `dns`             | DNS Record        | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
+| `giteaApp`        | Gitea App         | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 
 Reconcile on every implementation: `action:` entries in a description file must equal
 keys in its `<resource>RequestBuilders` registry, and the resource must appear in

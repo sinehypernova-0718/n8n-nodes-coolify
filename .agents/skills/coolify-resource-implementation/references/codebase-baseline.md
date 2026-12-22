@@ -1,7 +1,7 @@
 # Codebase Baseline
 
 Facts to establish before implementing. Treat every line as **VERIFIED against the
-working tree** at the time this reference was written (`master`); re-check paths and
+working tree** at the time this reference was updated; re-check paths and
 counts after any change. Counts recorded here are a starting map, never a substitute for
 reconciling the description, registry and dispatch yourself.
 
@@ -56,7 +56,8 @@ at runtime. The token must never be read, logged, echoed or committed.
 | `destination`     | `descriptions/Destination/DestinationDescription.ts`         | `destinationRequestBuilders`     |          6 |
 | `digitalOcean`    | `descriptions/DigitalOcean/DigitalOceanDescription.ts`       | `digitalOceanRequestBuilders`    |          5 |
 | `dns`             | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
-| **Total**         |                                                              |                                  |     **96** |
+| `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
+| **Total**         |                                                              |                                  |     **97** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -82,6 +83,7 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
   `getServiceDns`, `listZones`, `releaseApplicationDnsRecord`,
   `releaseServiceDnsRecord`, `replaceApplicationDnsRecord`,
   `replaceServiceDnsRecord`
+- `giteaApp`: `list`
 
 Reconcile on every implementation:
 
@@ -99,7 +101,7 @@ No test enforces this. A single drift is a defect.
   - `nodeProperties` = the `resource` selector + `...applicationFields`,
     `...auditEventFields`, `...cloudInitScriptFields`, `...cloudTokenFields`,
     `...databaseFields`, `...deploymentFields`, `...destinationFields`,
-    `...digitalOceanFields`, `...dnsFields`.
+    `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`.
   - `resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuilder>>`
     maps each resource value to its own registry (dispatch is per resource).
   - `resourceLabels: Record<string, string>` holds the singular display labels.
@@ -124,7 +126,7 @@ searchEnvironments }`; `methods.loadOptions` = `{ getEnvironments, getTagNames }
   `applicationUpdateFields.ts`, `storageBackupScheduleFields.ts`,
   `Database/databaseCreateFields.ts`, `databaseUpdateFields.ts`,
   `databaseFieldProperties.ts`), per-resource `index.ts` barrels;
-  `descriptions/index.ts` re-exports the nine `<resource>Fields` arrays.
+  `descriptions/index.ts` re-exports the ten `<resource>Fields` arrays.
   `descriptions/parameterCollections.ts` — `groupOptionalParameters` and the
   v1/v2 optional-field rewriting. Its resource union and the hardcoded list in
   `withOperationCollectionFallback` (`shared/parameterResolution.ts`) are two
