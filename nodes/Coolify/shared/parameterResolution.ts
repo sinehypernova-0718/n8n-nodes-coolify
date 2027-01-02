@@ -106,6 +106,7 @@ export function withOperationCollectionFallback(
 							'deployment',
 							'destination',
 							'digitalOcean',
+							'hetzner',
 							'dns',
 							'githubApp',
 							'gitlabApp',

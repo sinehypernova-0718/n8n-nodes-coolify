@@ -6,6 +6,7 @@ export { databaseFields } from './Database';
 export { deploymentFields } from './Deployment';
 export { destinationFields } from './Destination';
 export { digitalOceanFields } from './DigitalOcean';
+export { hetznerFields } from './Hetzner';
 export { dnsFields } from './Dns';
 export { giteaAppFields } from './GiteaApp';
 export { githubAppFields } from './GitHubApp';
