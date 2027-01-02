@@ -4,7 +4,17 @@
 
 <h1 align="center">n8n-nodes-coolify</h1>
 
-An n8n community node for automating Coolify infrastructure and deployment workflows through the Coolify API v1.
+<p align="center">
+  A community-built <a href="https://coolify.io/">Coolify</a> integration for <a href="https://n8n.io/">n8n</a>.
+</p>
+
+<p align="center">
+  <i>Automate Coolify workflows, from application management to preview deployments.</i>
+</p>
+
+[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
+
+**@sinehypernova-0718/n8n-nodes-coolify** brings Coolify API operations into n8n workflows, letting you work with Coolify resources through the workflow editor instead of manually constructing API requests.
 
 ## Features
 
@@ -63,11 +73,16 @@ When a resource is added, add its reference as a Markdown file in `resources/` a
 - n8n community node support and a Coolify instance with API v1 access.
 - Coolify API tokens and operations can have instance-version-specific requirements. SQLite database creation requires Coolify 4.4.0 or later; Gitea App listing requires 4.7.0 or later; GitHub App operations require 4.7.13 or later. The exact minimum version for every other endpoint is not verified here.
 - Some request fields follow newer Coolify 4.x API contracts and may not be accepted by older instances. See [Compatibility and limitations](GETTING-STARTED.md#compatibility-and-limitations) and the resource references.
-- Package: `@sinehypernova-0718/n8n-nodes-coolify` v0.4.0. The package declares `n8n-workflow` as a peer dependency.
+- Package: `@sinehypernova-0718/n8n-nodes-coolify` v0.5.0. The package declares `n8n-workflow` as a peer dependency.
 
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+### v0.5.0
+
+- Add GitLab App resource operations.
+- Add Hetzner resource operations.
 
 ## License
 
