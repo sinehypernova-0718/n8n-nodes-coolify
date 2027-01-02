@@ -95,6 +95,10 @@ const COLLECTION_LABELS: Record<string, string> = {
 	createSqlite: 'Database Options',
 	deploy: 'Deployment Options',
 	listApplicationDeployments: 'Pagination Options',
+	getFirewalls: 'Provider Options',
+	getLocations: 'Provider Options',
+	getNetworks: 'Provider Options',
+	getServerTypes: 'Provider Options',
 	getImages: 'Provider Options',
 	getRegions: 'Provider Options',
 	getSizes: 'Provider Options',
@@ -133,6 +137,7 @@ export function groupOptionalParameters(
 		| 'deployment'
 		| 'destination'
 		| 'digitalOcean'
+		| 'hetzner'
 		| 'dns'
 		| 'githubApp'
 		| 'gitlabApp',

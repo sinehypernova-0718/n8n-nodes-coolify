@@ -378,6 +378,22 @@ The DigitalOcean resource exposes the DigitalOcean cloud provider of a Coolify t
 
 > **Note:** `Create Server` selects a private key registered with Coolify. A cloud-init script or additional SSH keys require a token with deploy permission. The `Get Images`, `Get Regions`, `Get Sizes` and `Get SSH Keys` operations need only the cloud provider token of the team.
 
+### Hetzner
+
+The Hetzner resource creates Hetzner servers and lists provider options using a Hetzner cloud provider token.
+
+| Operation          | Description                                                   |
+| ------------------ | ------------------------------------------------------------- |
+| `Create Server`    | Create a Hetzner server and register it in Coolify            |
+| `Get Firewalls`    | Get existing Hetzner firewalls for the current project        |
+| `Get Images`       | Get available Hetzner system images                           |
+| `Get Locations`    | Get available Hetzner datacenter locations                    |
+| `Get Networks`     | Get existing Hetzner private networks for the current project |
+| `Get Server Types` | Get Hetzner server types that are available to order          |
+| `Get SSH Keys`      | Get SSH keys stored in the Hetzner account                    |
+
+> **Note:** `Create Server` selects a private key registered with Coolify. A cloud-init script or additional SSH keys require deploy permission. IPv4 and IPv6 are enabled by default; backup creation is optional. Instant validation follows Coolify's token-dependent default unless explicitly enabled or disabled. The read operations require a cloud provider token UUID or the deprecated token ID; `Get Server Types` can also filter by location.
+
 ### DNS Record
 
 The DNS Record resource manages the DNS records Coolify creates at Cloudflare for the saved domains of applications and services, through nine operations. `Get Application DNS` and `Get Service DNS` report the DNS status of a resource, the create, replace and release operations manage the individual records, and `List DNS Zones` lists the zones the Cloudflare tokens of the team can access.
