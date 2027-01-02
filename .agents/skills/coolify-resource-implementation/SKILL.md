@@ -29,8 +29,9 @@ Implementation is **write-mode but approval-gated**:
 3. **Stop and wait for explicit approval.** Silence, a pending tool call, or your own
    draft is not approval. An ambiguous request is asked about, never assumed.
 4. **Implement only the approved scope** — no opportunistic refactors, renames,
-   reformatting, dependency bumps or extra files. If the plan turns out wrong mid-flight,
-   stop and report.
+   reformatting or dependency bumps. The resource reference and applicable universal root
+   documentation described below are required deliverables, not extra scope. If the plan
+   turns out wrong mid-flight, stop and report.
 5. **Verify** — run the checks the changed area requires (see "Finish with evidence"),
    inspect the diff.
 6. **Report** — files changed, behavioural changes, commands actually executed with real
@@ -59,7 +60,7 @@ Implementation is **write-mode but approval-gated**:
 
 ## Repository baseline (working tree is the truth)
 
-The node currently exposes **twelve resources** and **107 operations**:
+The node currently exposes **thirteen resources** and **114 operations**:
 
 | resource value    | label             | description file                                             | registry symbol                  | operations |
 | ----------------- | ----------------- | ------------------------------------------------------------ | -------------------------------- | ---------: |
@@ -75,6 +76,7 @@ The node currently exposes **twelve resources** and **107 operations**:
 | `giteaApp`        | Gitea App         | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | GitHub App        | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
 | `gitlabApp`       | GitLab App        | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
+| `hetzner`         | Hetzner           | `descriptions/Hetzner/HetznerDescription.ts`                 | `hetznerRequestBuilders`         |          7 |
 
 Reconcile on every implementation: `action:` entries in a description file must equal
 keys in its `<resource>RequestBuilders` registry, and the resource must appear in
@@ -152,6 +154,15 @@ the per-layer map (what to add, what can break) is in
 10. **Special execution** — only when the verified contract requires it (pagination like
     `auditEvent:list`'s `fetchAuditEvents`; explicit `retrySafety: 'safe'` only with
     proof a repeat is side-effect-free).
+11. **Resource documentation** — create or update `resources/<RESOURCE>.md` for every
+    resource implementation change. Document only verified operations, parameters,
+    constraints, permissions, compatibility, and relevant API routes. Update the README
+    resource table, operation count, and link. Update other universal root guides
+    (`GETTING-STARTED.md`, `AUTHENTICATION.md`, `EXAMPLES.md`, or `TROUBLESHOOTING.md`)
+    only when shared setup, authentication, workflow, or troubleshooting guidance changes.
+    Keep detailed operation behavior in the resource page and avoid duplication. Validate
+    every changed Markdown link. **Do not create or update `CHANGELOG.md`** for a resource
+    or operation implementation; the release pipeline owns generated changelog entries.
 
 Preserve the project invariants (details in
 [`references/contracts-and-patterns.md`](references/contracts-and-patterns.md)):
@@ -206,8 +217,11 @@ absent, and record which path you used.
    `openapi.yaml` — a missing or extra field is a defect.
 5. Run the gates: `pnpm run typecheck`, `pnpm run lint`, `pnpm run build` (commands from
    `AGENTS.md` §5); Prettier check scoped to changed files only. Report real output.
-6. Inspect `git diff` / `git status` — only the approved files changed.
-7. Report files changed, behavioural changes, commands with real results, and remaining
+6. Confirm `resources/<RESOURCE>.md` matches the implementation and README inventory;
+   validate links from the README and any universal root guides updated. Confirm
+   `CHANGELOG.md` is unchanged.
+7. Inspect `git diff` / `git status` — only the approved files changed.
+8. Report files changed, behavioural changes, commands with real results, and remaining
    risks or open questions.
 
 There is no test suite and no `test` script in this package; do not add a framework for

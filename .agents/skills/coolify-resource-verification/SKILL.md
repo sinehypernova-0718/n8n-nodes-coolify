@@ -51,7 +51,7 @@ with a memory is itself a finding.
 
 ## Repository baseline (working tree is the truth)
 
-The node currently exposes **eleven resources** and **103 operations**:
+The node currently exposes **thirteen resources** and **114 operations**:
 
 | resource value    | label             | description file                                             | registry symbol                  | operations |
 | ----------------- | ----------------- | ------------------------------------------------------------ | -------------------------------- | ---------: |
@@ -66,6 +66,8 @@ The node currently exposes **eleven resources** and **103 operations**:
 | `dns`             | DNS Record        | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
 | `giteaApp`        | Gitea App         | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | GitHub App        | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
+| `gitlabApp`       | GitLab App        | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
+| `hetzner`         | Hetzner           | `descriptions/Hetzner/HetznerDescription.ts`                 | `hetznerRequestBuilders`         |          7 |
 
 Reconcile by hand on every audit: `action:` entries in a description file must equal
 keys in its `<resource>RequestBuilders` registry, and the resource must appear in
@@ -139,7 +141,7 @@ For every operation, verify each cell against the hierarchy above (full workshee
 | 9   | Transport/auth               | `shared/apiRequest.ts`, `credentials/CoolifyApi.credentials.ts`                                                                      | call bypassing `coolifyApiRequest`; builder reading credentials; token logged                      |
 | 10  | Response handling            | `execute()` return path, `returnJsonArray`, search results                                                                           | response reshaped; array/object mishandled; picker returning name instead of uuid (or vice versa)  |
 | 11  | Errors/retry/pagination      | `shared/rateLimit.ts`, `asNodeError`, `fetchAuditEvents`                                                                             | write `'safe'` without proof; paginated endpoint unpaginated or vice versa; unbounded loop         |
-| 12  | Docs/tests/CI                | `README.md`, `CHANGELOG.md`, `.serena/memories`, `.github/workflows/ci.yml`                                                          | counts/labels/behaviour disagree; claiming nonexistent coverage; gate not run                      |
+| 12  | Docs/tests/CI                | `resources/<RESOURCE>.md`, root docs, `.serena/memories`, `.github/workflows/ci.yml`                                                  | counts/labels/behaviour disagree; broken links; claiming nonexistent coverage; gate not run       |
 
 ## Universal verification checklist
 
@@ -160,7 +162,10 @@ root-relative, `@version` untouched); errors (only `NodeApiError` /
 (token never read/logged/echoed/committed); gates (`pnpm run lint` + `pnpm run
 build` run, Prettier scoped to touched files, anything not run reported as
 **not run**); docs/compatibility (counts/labels/defaults match code, no silent
-renames).
+renames); every resource has a verified reference under `resources/`, README inventory
+and links match the implementation, and universal root guides point to references when
+they cover related setup or workflow details. Resource implementation must leave
+`CHANGELOG.md` unchanged; release automation owns generated entries.
 
 ## Connector-assisted methodology (incl. sequential thinking)
 
@@ -183,8 +188,8 @@ absent, and record which path you used.
 
 ## Audit procedure
 
-1. **Identify** the resource; enumerate operations from selector, registry and README;
-   reconcile the three counts.
+1. **Identify** the resource; enumerate operations from selector and registry, then
+   reconcile those counts with `resources/<RESOURCE>.md` and the README inventory.
 2. **Inspect the tree**: `git status`, `git diff`, recent `git log`, branch + commit.
 3. **Establish the baseline** from [`references/codebase-baseline.md`](references/codebase-baseline.md)
    and the actual code — re-derive counts, never copy them from a memory.

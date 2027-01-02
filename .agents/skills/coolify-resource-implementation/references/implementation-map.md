@@ -128,15 +128,19 @@ have proof a repeat is side-effect-free (D3).
 **Breaks if missed.** A raw error rethrown unchanged violates `require-node-api-error`;
 a write marked `'safe'` without proof risks double side effects (deploy, create).
 
-## L12 — Docs/tests/CI (`README.md`, `CHANGELOG.md`, `.github/workflows/ci.yml`)
+## L12 — Docs/tests/CI (`resources/<RESOURCE>.md`, root docs, `.github/workflows/ci.yml`)
 
-**Add.** Update the README's feature/operation tables to match the new counts and
-labels; add a CHANGELOG entry when behaviour changes; keep the codex metadata in
-`Coolify.node.json` in sync. There is no test suite — do not add one for a resource
-change.
+**Add.** Create or update `resources/<RESOURCE>.md` for the implemented resource and
+its operations. Update the README resource inventory, operation count, and reference
+link. Update other universal root guides only when shared setup, authentication,
+workflow, or troubleshooting guidance changes. Validate affected Markdown links and
+keep details in the resource reference to avoid duplication. **Do not create or update
+`CHANGELOG.md`** for a resource change; the release pipeline generates changelog entries.
+Keep the codex metadata in `Coolify.node.json` in sync. There is no test suite — do not
+add one for a resource change.
 
-**Breaks if missed.** Counts/labels that disagree with the code mislead users (D2/D10);
-claiming test coverage that does not exist is a reportable falsehood.
+**Breaks if missed.** A missing resource page or stale README link/inventory misleads
+users (D2/D10); claiming test coverage that does not exist is a reportable falsehood.
 
 ## Using this map
 

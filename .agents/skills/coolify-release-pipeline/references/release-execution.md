@@ -43,6 +43,7 @@ before the audit report is not approval for the version the audit revealed.
 git status --short                        # must be empty before this point
 git rev-parse --abbrev-ref HEAD           # master
 git rev-list --left-right --count origin/master...HEAD   # 0 0
+pnpm run typecheck                        # required standalone TypeScript gate
 
 # 2. Release. release-it needs a GitHub token for the Release step; this shell has gh.
 GH_TOKEN="$(gh auth token)" pnpm exec release-it --ci --increment=<patch|minor|major>
@@ -51,6 +52,8 @@ GH_TOKEN="$(gh auth token)" pnpm exec release-it --ci --increment=<patch|minor|m
 What `release-it` does: runs `before:init` (lint + build), bumps `package.json`, runs
 `after:bump` (`pnpm run changelog`), commits the bump and the regenerated changelog as
 `Release <version>`, tags `v<version>`, and pushes. The tag push triggers `publish.yml`.
+The required `pnpm run typecheck` above is separate because it is not part of the
+`before:init` hook.
 
 Notes:
 

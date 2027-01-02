@@ -59,7 +59,8 @@ at runtime. The token must never be read, logged, echoed or committed.
 | `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
 | `gitlabApp`       | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
-| **Total**         |                                                              |                                  |    **107** |
+| `hetzner`         | `descriptions/Hetzner/HetznerDescription.ts`                 | `hetznerRequestBuilders`         |          7 |
+| **Total**         |                                                              |                                  |    **114** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -89,6 +90,8 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 - `githubApp`: `createGithubApp`, `deleteGithubApp`, `list`,
   `loadGithubAppRepositories`, `loadGithubRepositoryBranches`, `updateGithubApp`
 - `gitlabApp`: `createGitlabApp`, `deleteGitlabApp`, `list`, `updateGitlabApp`
+- `hetzner`: `createServer`, `getFirewalls`, `getImages`, `getLocations`, `getNetworks`,
+  `getServerTypes`, `getSshKeys`
 
 Reconcile on every implementation:
 

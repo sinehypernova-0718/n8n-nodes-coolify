@@ -88,6 +88,15 @@ wrong), [`mcp-methodology.md`](mcp-methodology.md) (connector usage).
       sends; confirm no field leaks into another operation.
 - [ ] Confirm the description's operation values and request registry keys are the
       same set (report all three counts: description options, registry keys, dispatch).
+- [ ] Create or update `resources/<RESOURCE>.md` for this resource. For an operation
+      added to an existing resource, update its existing reference page.
+- [ ] Update the README resource table, implemented operation count, and reference link.
+      Update `GETTING-STARTED.md`, `AUTHENTICATION.md`, `EXAMPLES.md`, or
+      `TROUBLESHOOTING.md` only when shared guidance in that file changes.
+- [ ] Validate every changed Markdown link. Keep operation detail in the resource page
+      and link to it from universal root docs instead of duplicating its reference content.
+- [ ] Leave `CHANGELOG.md` unchanged. Resource implementation work does not add or edit
+      changelog entries; the release pipeline generates them.
 - [ ] Run the checks required by `AGENTS.md`: for resource, description, or request
       changes this includes `pnpm run typecheck`, `pnpm run lint` and `pnpm run build`.
 - [ ] Run a Prettier check on changed files if formatting was touched. Do not reformat

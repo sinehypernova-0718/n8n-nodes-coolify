@@ -59,7 +59,9 @@ committed.
 | `dns`             | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
 | `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
-| **Total**         |                                                              |                                  |    **103** |
+| `gitlabApp`       | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
+| `hetzner`         | `descriptions/Hetzner/HetznerDescription.ts`                 | `hetznerRequestBuilders`         |          7 |
+| **Total**         |                                                              |                                  |    **114** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -88,6 +90,9 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 - `giteaApp`: `list`
 - `githubApp`: `createGithubApp`, `deleteGithubApp`, `list`,
   `loadGithubAppRepositories`, `loadGithubRepositoryBranches`, `updateGithubApp`
+- `gitlabApp`: `createGitlabApp`, `deleteGitlabApp`, `list`, `updateGitlabApp`
+- `hetzner`: `createServer`, `getFirewalls`, `getImages`, `getLocations`, `getNetworks`,
+  `getServerTypes`, `getSshKeys`
 
 Reconcile on every audit:
 
@@ -102,7 +107,7 @@ No test enforces this. A single drift is a finding.
 ## Layered architecture map
 
 - `nodes/Coolify/Coolify.node.ts` — class `Coolify implements INodeType`.
-  - `nodeProperties` = the resource selector plus the field arrays of all eleven
+  - `nodeProperties` = the resource selector plus the field arrays of all thirteen
     resources, including `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`,
     and `...githubAppFields`.
   - `resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuilder>>`
@@ -127,7 +132,7 @@ searchDestinations, searchGlobalDestinations, searchEnvironments }`;
   (`applicationCreateFields.ts`, `applicationUpdateFields.ts`,
   `applicationFieldProperties.ts`, `storageBackupScheduleFields.ts`,
   `databaseCreateFields.ts`, `databaseUpdateFields.ts`, `databaseFieldProperties.ts`);
-  per-resource `index.ts` barrels; `descriptions/index.ts` re-exports the eleven
+  per-resource `index.ts` barrels; `descriptions/index.ts` re-exports the thirteen
   `<resource>Fields` arrays.
 - `nodes/Coolify/descriptions/parameterCollections.ts` — `groupOptionalParameters`
   and the version 1/2 optional-field rewriting. Its resource union and the hardcoded

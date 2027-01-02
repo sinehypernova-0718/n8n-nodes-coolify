@@ -49,7 +49,7 @@ signal of an inconsistency.
 | 9   | Transport/auth                 | `shared/apiRequest.ts`, `credentials/CoolifyApi.credentials.ts`                                                                         | call bypassing `coolifyApiRequest`; builder reading credentials; token logged                            |
 | 10  | Response handling/output       | `execute()` return path, `returnJsonArray`, search-function results                                                                     | response reshaped; array vs object mishandled; picker returning name instead of uuid (or vice versa)     |
 | 11  | Errors, retry, pagination      | `shared/rateLimit.ts`, `asNodeError`, `fetchAuditEvents`                                                                                | write marked `'safe'` without proof; paginated endpoint unpaginated or vice versa; unbounded loop        |
-| 12  | Docs/tests/CI                  | `README.md`, `CHANGELOG.md`, `.serena/memories`, `.github/workflows/ci.yml`                                                             | counts/labels/behaviour disagree; claiming coverage that does not exist; gate not run                    |
+| 12  | Docs/tests/CI                  | `resources/<RESOURCE>.md`, root docs, `.serena/memories`, `.github/workflows/ci.yml`                                                   | counts/labels/behaviour disagree; broken links; claiming coverage that does not exist; gate not run      |
 
 ## Contract group
 
@@ -187,8 +187,12 @@ signal of an inconsistency.
 
 ## Docs
 
-- [ ] README feature/operation tables match the code (resources, counts, labels).
-- [ ] CHANGELOG records behaviour changes; version numbers match `package.json`.
+- [ ] `resources/<RESOURCE>.md` documents implemented operations and verified behavior;
+      the README inventory, operation counts, and links match the code.
+- [ ] Universal root guides are updated only when shared guidance changes and link to
+      detailed resource references instead of duplicating them.
+- [ ] All changed Markdown links resolve. `CHANGELOG.md` remains unchanged by resource
+      implementation; release automation owns generated release entries.
 - [ ] `.serena/memories` do not contradict the code — and where they do, the
       disagreement is reported as a finding (memory never wins over code).
 
