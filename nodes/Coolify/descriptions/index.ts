@@ -9,3 +9,4 @@ export { digitalOceanFields } from './DigitalOcean';
 export { dnsFields } from './Dns';
 export { giteaAppFields } from './GiteaApp';
 export { githubAppFields } from './GitHubApp';
+export { gitlabAppFields } from './GitLabApp';

@@ -102,6 +102,8 @@ const COLLECTION_LABELS: Record<string, string> = {
 	createServer: 'Server Options',
 	createGithubApp: 'GitHub App Options',
 	updateGithubApp: 'GitHub App Options',
+	createGitlabApp: 'GitLab App Options',
+	updateGitlabApp: 'GitLab App Options',
 	createApplicationDnsRecord: 'DNS Record Options',
 	createServiceDnsRecord: 'DNS Record Options',
 	releaseApplicationDnsRecord: 'DNS Record Options',
@@ -132,7 +134,8 @@ export function groupOptionalParameters(
 		| 'destination'
 		| 'digitalOcean'
 		| 'dns'
-		| 'githubApp',
+		| 'githubApp'
+		| 'gitlabApp',
 ): INodeProperties[] {
 	const groups = new Map<string, INodeProperties[]>();
 	const retained: INodeProperties[] = [];

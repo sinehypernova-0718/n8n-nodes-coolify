@@ -62,6 +62,19 @@ export {
 	type GitHubAppFieldSpec,
 } from './githubApp';
 export {
+	buildGitLabAppBody,
+	createGitlabAppRequest,
+	deleteGitlabAppRequest,
+	gitlabAppFieldProperty,
+	gitlabAppFieldSpecs,
+	gitlabAppRequestBuilders,
+	listGitlabAppsRequest,
+	requireGitlabAppId,
+	updateGitlabAppRequest,
+	GITLAB_APP_FIELDS,
+	type GitLabAppFieldSpec,
+} from './gitlabApp';
+export {
 	buildCreateCloudInitScriptBody,
 	buildUpdateCloudInitScriptBody,
 	cloudInitScriptFieldProperty,
