@@ -5,7 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v0.4.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.1...v0.4.0)
+## [v0.5.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.4.0...v0.5.0)
+
+### Merged
+
+- feat(hetzner): add Hetzner resource operations [`#28`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/pull/28)
+- Add GitLab App resource [`#27`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/pull/27)
+
+### Commits
+
+- docs: organize resource references and agent guidance [`35d8caa`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/35d8caa8abadef188ffacd7e98f802c64aa15517)
+- docs: restore README introduction for v0.5.0 [`842b2e0`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/842b2e08b75425c0a15d04e7025e0b2b6629a6ed)
+
+## [v0.4.0](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.1...v0.4.0) - 2026-12-22
 
 ### Merged
 
@@ -17,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(skills): add the release pipeline and readiness skill [`54d8115`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/54d81153992235cd15ddd43879ea70f65a972006)
 - docs(release): defer changelog generation to release hook [`194ee03`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/194ee03d5d64003cd21eeb435c810e71bc455a59)
+- Release 0.4.0 [`bbcbb4a`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/bbcbb4a335cdf7ef2cb5a7ee67e0fbc475402be0)
 - fix: description of the node [`3cfb81c`](https://github.com/sinehypernova-0718/n8n-nodes-coolify/commit/3cfb81c6e5c86771d5125b7f6baf79ec85bd58b6)
 
 ## [v0.3.1](https://github.com/sinehypernova-0718/n8n-nodes-coolify/compare/v0.3.0...v0.3.1) - 2026-12-16
