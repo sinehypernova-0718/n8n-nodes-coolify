@@ -47,6 +47,7 @@ const gitlabAppProperties: INodeProperties[] = [
 			},
 		],
 	},
+	// ---- gitlabApp:deleteGitlabApp ----
 	{
 		displayName: 'GitLab App ID',
 		name: 'gitlabAppId',
@@ -54,9 +55,7 @@ const gitlabAppProperties: INodeProperties[] = [
 		default: 0,
 		required: true,
 		description: 'Numeric ID of the GitLab App source',
-		displayOptions: {
-			show: { resource: ['gitlabApp'], operation: ['deleteGitlabApp', UPDATE_OPERATION] },
-		},
+		displayOptions: { show: { resource: ['gitlabApp'], operation: ['deleteGitlabApp'] } },
 	},
 	{
 		displayName: 'Deleting a GitLab App fails while any application uses it.',
@@ -65,7 +64,18 @@ const gitlabAppProperties: INodeProperties[] = [
 		default: '',
 		displayOptions: { show: { resource: ['gitlabApp'], operation: ['deleteGitlabApp'] } },
 	},
+	// ---- gitlabApp:createGitlabApp ----
 	...gitlabAppBodyFields(CREATE_OPERATION),
+	// ---- gitlabApp:updateGitlabApp ----
+	{
+		displayName: 'GitLab App ID',
+		name: 'gitlabAppId',
+		type: 'number',
+		default: 0,
+		required: true,
+		description: 'Numeric ID of the GitLab App source',
+		displayOptions: { show: { resource: ['gitlabApp'], operation: [UPDATE_OPERATION] } },
+	},
 	...gitlabAppBodyFields(UPDATE_OPERATION),
 ];
 
