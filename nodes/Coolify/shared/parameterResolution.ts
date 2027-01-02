@@ -108,6 +108,7 @@ export function withOperationCollectionFallback(
 							'digitalOcean',
 							'dns',
 							'githubApp',
+							'gitlabApp',
 						].includes(resource)
 					) {
 						return getNodeParameter(name, itemIndex, defaultValue);

@@ -27,6 +27,7 @@
 - **Cloud init scripts** — create, read, update, and delete the reusable cloud init scripts of the team on the `Cloud Init Script` resource.
 - **Cloud tokens** — list, inspect, create, rename, delete, and validate the cloud provider tokens of the team on the `Cloud Token` resource.
 - **GitHub Apps** — create, update, delete, list, and load repositories and branches for GitHub App sources.
+- **GitLab Apps** — create, update, delete, and list GitLab App sources. Verified against Coolify v4.7.13.
 - **Deployments** — deploy applications, services and databases, and cancel, get or list the deployments of a team on the `Deployment` resource.
 - **Destinations** — create, read, update, delete and list the Docker network destinations of a team on the `Destination` resource.
 - **Preview deployments** — open, list, inspect, and delete preview deployments for pull requests.
@@ -119,7 +120,7 @@ The Coolify node exposes the supported Coolify API operations through n8n's reso
 
 ### Application
 
-The node exposes eleven resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, **DNS Record**, with 9 operations, **Gitea App**, with the List operation, and **GitHub App**, with 6 operations. GitHub App operations require Coolify v4.7.13 or later. The other Coolify resources (services, servers, projects) are not exposed yet.
+The node exposes twelve resources — **Application**, with 42 operations, **Audit Event**, with the List operation, **Cloud Init Script**, with 5 operations, **Cloud Token**, with 6 operations, **Database**, with 17 operations, **Deployment**, with 5 operations, **Destination**, with 6 operations, **DigitalOcean**, with 5 operations, **DNS Record**, with 9 operations, **Gitea App**, with the List operation, **GitHub App**, with 6 operations, and **GitLab App**, with 4 operations. GitHub App operations require Coolify v4.7.13 or later. The other Coolify resources (services, servers, projects) are not exposed yet.
 
 Every operation is sent through the shared transport, so the rate limit and retry policy described below applies to all of them: reads are retried when the server reports a transient failure, writes are never repeated automatically.
 
@@ -423,6 +424,19 @@ The GitHub App resource requires Coolify v4.7.13 or later. Create requires a web
 | `Update`                                | Update selected fields of a GitHub App source               |
 
 Operation parameters, filters, and available fields vary by endpoint. Refer to the operation descriptions in the n8n editor and the [Coolify API documentation](https://coolify.io/docs/api/overview) for endpoint-specific requirements.
+
+### GitLab App
+
+The GitLab App resource exposes the four operations documented by Coolify. Its endpoint identifiers are numeric GitLab App IDs. `is_system_wide` is stored only by self-hosted instances; Coolify Cloud ignores the setting.
+
+| Operation | Description                                                 |
+| --------- | ----------------------------------------------------------- |
+| `Create`  | Create a GitLab App source for the current team             |
+| `Delete`  | Delete a GitLab App source that is not used by applications |
+| `List`    | List GitLab App sources available to the current team       |
+| `Update`  | Update selected fields of a GitLab App source               |
+
+Create requires `name` and `html_url`. API URL, SSH settings, group filter, OAuth credentials, webhook token, redirect URI, and system-wide visibility are optional. See the operation fields in the n8n editor and the [Coolify GitLab App API documentation](https://coolify.io/docs/api/endpoints/gitlab-apps/create-gitlab-app) for details.
 
 This list describes the resources currently implemented in the integration. Additional resources and operations can be introduced in future releases.
 

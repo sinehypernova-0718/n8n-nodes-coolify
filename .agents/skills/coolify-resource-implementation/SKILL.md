@@ -59,7 +59,7 @@ Implementation is **write-mode but approval-gated**:
 
 ## Repository baseline (working tree is the truth)
 
-The node currently exposes **eleven resources** and **103 operations**:
+The node currently exposes **twelve resources** and **107 operations**:
 
 | resource value    | label             | description file                                             | registry symbol                  | operations |
 | ----------------- | ----------------- | ------------------------------------------------------------ | -------------------------------- | ---------: |
@@ -74,6 +74,7 @@ The node currently exposes **eleven resources** and **103 operations**:
 | `dns`             | DNS Record        | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
 | `giteaApp`        | Gitea App         | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | GitHub App        | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
+| `gitlabApp`       | GitLab App        | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
 
 Reconcile on every implementation: `action:` entries in a description file must equal
 keys in its `<resource>RequestBuilders` registry, and the resource must appear in

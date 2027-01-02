@@ -58,7 +58,8 @@ at runtime. The token must never be read, logged, echoed or committed.
 | `dns`             | `descriptions/Dns/DnsDescription.ts`                         | `dnsRequestBuilders`             |          9 |
 | `giteaApp`        | `descriptions/GiteaApp/GiteaAppDescription.ts`               | `giteaAppRequestBuilders`        |          1 |
 | `githubApp`       | `descriptions/GitHubApp/GitHubAppDescription.ts`             | `githubAppRequestBuilders`       |          6 |
-| **Total**         |                                                              |                                  |    **103** |
+| `gitlabApp`       | `descriptions/GitLabApp/GitLabAppDescription.ts`             | `gitlabAppRequestBuilders`       |          4 |
+| **Total**         |                                                              |                                  |    **107** |
 
 Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 
@@ -87,6 +88,7 @@ Exact operation sets (registry keys in `requests/<resource>/index.ts`):
 - `giteaApp`: `list`
 - `githubApp`: `createGithubApp`, `deleteGithubApp`, `list`,
   `loadGithubAppRepositories`, `loadGithubRepositoryBranches`, `updateGithubApp`
+- `gitlabApp`: `createGitlabApp`, `deleteGitlabApp`, `list`, `updateGitlabApp`
 
 Reconcile on every implementation:
 
@@ -104,7 +106,8 @@ No test enforces this. A single drift is a defect.
   - `nodeProperties` = the `resource` selector + `...applicationFields`,
     `...auditEventFields`, `...cloudInitScriptFields`, `...cloudTokenFields`,
     `...databaseFields`, `...deploymentFields`, `...destinationFields`,
-    `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`, `...githubAppFields`.
+    `...digitalOceanFields`, `...dnsFields`, `...giteaAppFields`, `...githubAppFields`,
+    `...gitlabAppFields`.
   - `resourceRequestBuilders: Record<string, Record<string, CoolifyRequestBuilder>>`
     maps each resource value to its own registry (dispatch is per resource).
   - `resourceLabels: Record<string, string>` holds the singular display labels.
